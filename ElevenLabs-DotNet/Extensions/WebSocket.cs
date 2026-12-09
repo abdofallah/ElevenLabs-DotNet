@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
 using System.Collections.Concurrent;
@@ -11,7 +11,38 @@ using System.Threading.Tasks;
 
 namespace ElevenLabs.Extensions
 {
-    internal class WebSocket : IDisposable
+    internal interface IWebSocketClient : IDisposable
+    {
+        event Action OnOpen;
+
+        event Action<DataFrame> OnMessage;
+
+        event Action<Exception> OnError;
+
+        event Action<CloseStatusCode, string> OnClose;
+
+        Uri Address { get; }
+
+        IReadOnlyDictionary<string, string> RequestHeaders { get; }
+
+        IReadOnlyList<string> SubProtocols { get; }
+
+        State State { get; }
+
+        void Connect();
+
+        Task ConnectAsync(CancellationToken cancellationToken = default);
+
+        Task SendAsync(string text, CancellationToken cancellationToken = default);
+
+        Task SendAsync(ArraySegment<byte> data, CancellationToken cancellationToken = default);
+
+        void Close();
+
+        Task CloseAsync(CloseStatusCode code = CloseStatusCode.Normal, string reason = "", CancellationToken cancellationToken = default);
+    }
+
+    internal class WebSocket : IWebSocketClient
     {
         public WebSocket(string url, IReadOnlyDictionary<string, string> requestHeaders = null, IReadOnlyList<string> subProtocols = null)
             : this(new Uri(url), requestHeaders, subProtocols)

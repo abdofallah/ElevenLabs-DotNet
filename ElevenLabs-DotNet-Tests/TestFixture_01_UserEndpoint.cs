@@ -1,10 +1,11 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using NUnit.Framework;
 using System.Threading.Tasks;
 
 namespace ElevenLabs.Tests
 {
+    [Category("Live")]
     internal class TestFixture_01_UserEndpoint : AbstractTestFixture
     {
         [Test]

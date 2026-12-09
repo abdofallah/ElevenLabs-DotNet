@@ -1,11 +1,13 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
+using NUnit.Framework;
 using System.Net.Http;
 
 namespace ElevenLabs.Tests
 {
+    [Category("Live")]
     internal abstract class AbstractTestFixture
     {
         protected class TestProxyFactory : WebApplicationFactory<Proxy.Program>

@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Dubbing;
 using NUnit.Framework;
@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace ElevenLabs.Tests
 {
+    [Category("Live")]
     internal class TestFixture_08_DubbingEndpoint : AbstractTestFixture
     {
         [Test]

@@ -4,10 +4,13 @@ on:
   push:
     branches:
       - main
+      - dev/**
     paths:
       - .docs/**
       - ElevenLabs-DotNet/**
       - ElevenLabs-DotNet-Proxy/**
+      - ElevenLabs-DotNet-Tests/**
+      - .github/workflows/Publish-Nuget.yml
   pull_request:
     branches:
       - '*'
@@ -15,6 +18,8 @@ on:
       - .docs/**
       - ElevenLabs-DotNet/**
       - ElevenLabs-DotNet-Proxy/**
+      - ElevenLabs-DotNet-Tests/**
+      - .github/workflows/Publish-Nuget.yml
     types:
       - opened
       - synchronize
@@ -24,7 +29,12 @@ on:
       dotnet-version:
         description: ".NET version to use"
         required: false
-        default: "8.x"
+        default: "9.x"
+      run-live-tests:
+        description: "Run live integration tests using ELEVEN_LABS_API_KEY"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -38,11 +48,11 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  DOTNET_VERSION: ${{ github.event.inputs.dotnet-version || '8.x' }}
+  DOTNET_VERSION: ${{ github.event.inputs.dotnet-version || '9.x' }}
 
 jobs:
   build:
-    if: ${{ !github.event_name == 'pull_request' || !github.event.pull_request.draft }}
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     env:
       PACKAGE_VERSION: ''
       COVERAGE_FILE_PATH: ''
@@ -61,14 +71,11 @@ jobs:
 
     - run: dotnet build --configuration Release --no-restore
 
-    - name: Test Packages
-      if: ${{ github.ref != 'refs/heads/main' && github.event_name != 'push' }}
-      run: dotnet test --configuration Release --collect:"XPlat Code Coverage" --logger:trx --no-build --no-restore --results-directory ./test-results
-      env:
-        ELEVEN_LABS_API_KEY: ${{ secrets.ELEVEN_LABS_API_KEY }}
+    - name: Test Packages (Offline)
+      run: dotnet test --configuration Release --filter "TestCategory!=Live" --collect:"XPlat Code Coverage" --logger:trx --no-build --no-restore --results-directory ./test-results
 
     - name: Publish Test Results
-      if: ${{ github.ref != 'refs/heads/main' && github.event_name != 'push' && always() }}
+      if: ${{ always() && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository) }}
       uses: EnricoMi/publish-unit-test-result-action@v2
       with:
         files: test-results/**/*.trx
@@ -77,14 +84,14 @@ jobs:
         compare_to_earlier_commit: false
 
     - name: Determine Coverage File Path
-      if: ${{ github.ref != 'refs/heads/main' && github.event_name != 'push' && always() }}
+      if: ${{ always() }}
       shell: bash
       run: |
         COVERAGE_FILE_PATH=$(find ./test-results -name 'coverage.cobertura.xml' | head -n 1)
         echo "COVERAGE_FILE_PATH=$COVERAGE_FILE_PATH" >> $GITHUB_ENV
 
     - name: Code Coverage Summary Report
-      if: ${{ github.ref != 'refs/heads/main' && github.event_name != 'push' && always() }}
+      if: ${{ always() && env.COVERAGE_FILE_PATH != '' }}
       uses: irongut/CodeCoverageSummary@v1.3.0
       with:
         filename: ${{ env.COVERAGE_FILE_PATH }}
@@ -93,7 +100,7 @@ jobs:
         output: 'both'
 
     - name: Write Coverage Job Summary
-      if: ${{ github.ref != 'refs/heads/main' && github.event_name != 'push' && always() }}
+      if: ${{ always() && env.COVERAGE_FILE_PATH != '' }}
       run: cat code-coverage-results.md >> $GITHUB_STEP_SUMMARY
 
     - name: Pack and Publish NuGet Package
@@ -125,7 +132,7 @@ jobs:
           exit 1
         }
 
-        $isRelease = "${{ github.ref == 'refs/heads/main' }}"
+        $isRelease = "${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}"
 
         if ($isRelease -eq 'true') {
           dotnet nuget push $packagePath.FullName --api-key ${{ secrets.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
@@ -146,6 +153,28 @@ jobs:
           ${{ github.workspace }}/ElevenLabs-DotNet/bin/Release/ElevenLabs-DotNet-Proxy.${{ env.PACKAGE_VERSION }}.nupkg
           ${{ github.workspace }}/ElevenLabs-DotNet/bin/Release/ElevenLabs-DotNet-Proxy.${{ env.PACKAGE_VERSION }}.symbols.nupkg
         if-no-files-found: ignore
+
+  live-tests:
+    if: ${{ github.event_name == 'workflow_dispatch' && inputs.run-live-tests }}
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v4
+      with:
+        fetch-depth: 0
+
+    - uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: ${{ env.DOTNET_VERSION }}
+
+    - run: dotnet restore
+
+    - run: dotnet build --configuration Release --no-restore
+
+    - name: Test Packages (Live)
+      run: dotnet test --configuration Release --filter "TestCategory=Live" --logger:trx --no-build --no-restore --results-directory ./test-results-live
+      env:
+        ELEVEN_LABS_API_KEY: ${{ secrets.ELEVEN_LABS_API_KEY }}
 
   docs:
     if: ${{ github.ref == 'refs/heads/main' && github.event_name == 'push' }}
