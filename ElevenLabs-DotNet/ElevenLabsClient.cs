@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Dubbing;
 using ElevenLabs.Extensions;
@@ -7,8 +7,8 @@ using ElevenLabs.Models;
 using ElevenLabs.SoundGeneration;
 using ElevenLabs.SpeechToText;
 using ElevenLabs.TextToSpeech;
+using ElevenLabs.TextToVoice;
 using ElevenLabs.User;
-using ElevenLabs.VoiceGeneration;
 using ElevenLabs.Voices;
 using System;
 using System.Net.Http;
@@ -57,7 +57,7 @@ namespace ElevenLabs
             HistoryEndpoint = new HistoryEndpoint(this);
             TextToSpeechEndpoint = new TextToSpeechEndpoint(this);
             SpeechToTextEndpoint = new SpeechToTextEndpoint(this);
-            VoiceGenerationEndpoint = new VoiceGenerationEndpoint(this);
+            TextToVoiceEndpoint = new TextToVoiceEndpoint(this);
             SoundGenerationEndpoint = new SoundGenerationEndpoint(this);
             DubbingEndpoint = new DubbingEndpoint(this);
         }
@@ -139,7 +139,7 @@ namespace ElevenLabs
 
         public SpeechToTextEndpoint SpeechToTextEndpoint { get; }
 
-        public VoiceGenerationEndpoint VoiceGenerationEndpoint { get; }
+        public TextToVoiceEndpoint TextToVoiceEndpoint { get; }
 
         public SoundGenerationEndpoint SoundGenerationEndpoint { get; }
 
