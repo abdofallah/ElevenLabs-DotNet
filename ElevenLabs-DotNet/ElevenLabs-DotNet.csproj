@@ -28,6 +28,8 @@ All copyrights, trademarks, logos, and assets are the property of their respecti
     <Version>4.0.0</Version>
     <PackageReleaseNotes>
 Version 4.0.0
+- Breaking: Removed VoiceGenerationEndpoint and legacy /v1/voice-generation/* models
+- Added TextToVoiceEndpoint (/v1/text-to-voice) supporting voice design, remixing, preview streaming, and voice creation
 - Added support for Websocket streaming for Text to Speech
 Version 3.7.1
 - Added DisableRetention property
