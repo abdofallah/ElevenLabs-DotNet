@@ -20,7 +20,6 @@ namespace ElevenLabs.TextToSpeech
     {
         private const string HistoryItemId = "history-item-id";
         private const string OutputFormatParameter = "output_format";
-        private const string OptimizeStreamingLatencyParameter = "optimize_streaming_latency";
         private const string EnableLoggingParameter = "enable_logging";
 
         /// <summary>
@@ -55,7 +54,7 @@ namespace ElevenLabs.TextToSpeech
 
             if (DisableRetention.HasValue)
             {
-                parameters.Add(EnableLoggingParameter, DisableRetention.GetValueOrDefault().ToString().ToLower());
+                parameters.Add(EnableLoggingParameter, (!DisableRetention.Value).ToString().ToLower());
             }
 
             var endpoint = $"/{request.Voice.Id}";
@@ -92,6 +91,7 @@ namespace ElevenLabs.TextToSpeech
             {
                 await using var audioDataStream = new MemoryStream();
                 var accumulatedTranscriptData = new List<TimestampedTranscriptCharacter>();
+                var accumulatedNormalizedTranscriptData = new List<TimestampedTranscriptCharacter>();
                 await using var stream = await messageResponse.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
                 using var reader = new StreamReader(stream);
 
@@ -116,7 +116,13 @@ namespace ElevenLabs.TextToSpeech
                     }
 
                     var transcriptData = JsonSerializer.Deserialize<TranscriptionResponse>(line, ElevenLabsClient.JsonSerializationOptions);
+                    if (transcriptData == null)
+                    {
+                        continue;
+                    }
+
                     var timestampedTranscriptCharacters = (TimestampedTranscriptCharacter[])transcriptData.Alignment ?? [];
+                    var normalizedTimestampedTranscriptCharacters = (TimestampedTranscriptCharacter[])transcriptData.NormalizedAlignment ?? [];
 
                     if (partialClipCallback != null)
                     {
@@ -124,7 +130,8 @@ namespace ElevenLabs.TextToSpeech
                         {
                             var partialClip = new VoiceClip(clipId, request.Text, request.Voice, transcriptData.AudioBytes, request.OutputFormat.GetSampleRate())
                             {
-                                TimestampedTranscriptCharacters = timestampedTranscriptCharacters
+                                TimestampedTranscriptCharacters = timestampedTranscriptCharacters,
+                                NormalizedTimestampedTranscriptCharacters = normalizedTimestampedTranscriptCharacters
                             };
                             await partialClipCallback(partialClip).ConfigureAwait(false);
                         }
@@ -135,12 +142,14 @@ namespace ElevenLabs.TextToSpeech
                     }
 
                     accumulatedTranscriptData.AddRange(timestampedTranscriptCharacters);
+                    accumulatedNormalizedTranscriptData.AddRange(normalizedTimestampedTranscriptCharacters);
                     await audioDataStream.WriteAsync(transcriptData.AudioBytes, cancellationToken).ConfigureAwait(false);
                 }
 
                 return new VoiceClip(clipId, request.Text, request.Voice, new ReadOnlyMemory<byte>(audioDataStream.GetBuffer(), 0, (int)audioDataStream.Length), request.OutputFormat.GetSampleRate())
                 {
-                    TimestampedTranscriptCharacters = accumulatedTranscriptData.ToArray()
+                    TimestampedTranscriptCharacters = accumulatedTranscriptData.ToArray(),
+                    NormalizedTimestampedTranscriptCharacters = accumulatedNormalizedTranscriptData.ToArray()
                 };
             }
 

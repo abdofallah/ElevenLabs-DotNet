@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Voices;
 using System;
@@ -16,5 +16,7 @@ namespace ElevenLabs
         public Voice Voice { get; }
 
         public TimestampedTranscriptCharacter[] TimestampedTranscriptCharacters { get; internal init; }
+
+        public TimestampedTranscriptCharacter[] NormalizedTimestampedTranscriptCharacters { get; internal init; }
     }
 }
