@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
@@ -6,6 +6,7 @@ using Microsoft.AspNetCore.Routing;
 using Microsoft.AspNetCore.WebUtilities;
 using Microsoft.Net.Http.Headers;
 using System;
+using System.Buffers;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -13,14 +14,18 @@ using System.Net.Http;
 using System.Net.WebSockets;
 using System.Security.Authentication;
 using System.Text.Json;
+using System.Threading;
 using System.Threading.Tasks;
 
 namespace ElevenLabs.Proxy
 {
     public static class EndpointRouteBuilder
     {
+        private const int WebSocketBufferSize = 16384;
+        private static readonly TimeSpan CloseHandshakeTimeout = TimeSpan.FromSeconds(5);
+
         // Copied from https://github.com/microsoft/reverse-proxy/blob/51d797986b1fea03500a1ad173d13a1176fb5552/src/ReverseProxy/Forwarder/RequestUtilities.cs#L61-L83
-        private static readonly HashSet<string> excludedHeaders = new()
+        private static readonly HashSet<string> excludedHeaders = new(StringComparer.OrdinalIgnoreCase)
         {
             "xi-api-key",
             HeaderNames.Authorization,
@@ -31,6 +36,9 @@ namespace ElevenLabs.Proxy
             HeaderNames.Host,
             HeaderNames.SecWebSocketKey,
             HeaderNames.SecWebSocketVersion,
+            HeaderNames.SecWebSocketExtensions,
+            HeaderNames.SecWebSocketProtocol,
+            HeaderNames.SecWebSocketAccept,
             "Proxy-Connection",
             "Proxy-Authenticate",
             "Proxy-Authentication-Info",
@@ -65,12 +73,14 @@ namespace ElevenLabs.Proxy
             {
                 try
                 {
+                    await authenticationFilter.ValidateAuthenticationAsync(httpContext.Request.Headers).ConfigureAwait(false);
+
                     if (httpContext.WebSockets.IsWebSocketRequest)
                     {
-                        throw new InvalidOperationException("Websockets not supported");
+                        await HandleWebSocketRequestAsync(httpContext, client, version, endpoint).ConfigureAwait(false);
+                        return;
                     }
 
-                    await authenticationFilter.ValidateAuthenticationAsync(httpContext.Request.Headers).ConfigureAwait(false);
                     var method = new HttpMethod(httpContext.Request.Method);
                     var originalQuery = QueryHelpers.ParseQuery(httpContext.Request.QueryString.Value ?? "");
                     var modifiedQuery = new Dictionary<string, string>(originalQuery.Count);
@@ -142,10 +152,20 @@ namespace ElevenLabs.Proxy
                     httpContext.Response.StatusCode = StatusCodes.Status401Unauthorized;
                     await httpContext.Response.WriteAsync(authenticationException.Message).ConfigureAwait(false);
                 }
+                catch (OperationCanceledException) when (httpContext.RequestAborted.IsCancellationRequested)
+                {
+                    // Client disconnected before request completion.
+                }
                 catch (WebSocketException webEx)
                 {
                     Console.WriteLine($"{nameof(WebSocketException)} [{webEx.WebSocketErrorCode}] {webEx.Message}");
-                    throw;
+                    if (!httpContext.Response.HasStarted)
+                    {
+                        httpContext.Response.StatusCode = StatusCodes.Status502BadGateway;
+                        httpContext.Response.ContentType = "application/json";
+                        var response = JsonSerializer.Serialize(new { error = new { webEx.Message, webEx.WebSocketErrorCode } });
+                        await httpContext.Response.WriteAsync(response).ConfigureAwait(false);
+                    }
                 }
                 catch (Exception e)
                 {
@@ -162,6 +182,121 @@ namespace ElevenLabs.Proxy
                     await contentStream.CopyToAsync(responseStream, httpContext.RequestAborted).ConfigureAwait(false);
                     await responseStream.FlushAsync(httpContext.RequestAborted).ConfigureAwait(false);
                 }
+            }
+        }
+
+        private static async Task HandleWebSocketRequestAsync(HttpContext httpContext, ElevenLabsClient client, string version, string endpoint)
+        {
+            var upstreamUri = new Uri(string.Format(
+                client.Settings.BaseWebSocketUrlFormat,
+                version,
+                $"{endpoint}{httpContext.Request.QueryString}"));
+
+            using var upstreamWebSocket = new ClientWebSocket();
+            upstreamWebSocket.Options.SetRequestHeader("xi-api-key", client.ElevenLabsAuthentication.ApiKey);
+
+            foreach (var (key, value) in httpContext.Request.Headers)
+            {
+                if (excludedHeaders.Contains(key) ||
+                    string.Equals(key, HeaderNames.ContentType, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(key, HeaderNames.ContentLength, StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+
+                try
+                {
+                    upstreamWebSocket.Options.SetRequestHeader(key, value.ToString());
+                }
+                catch (ArgumentException)
+                {
+                    // Skip headers that ClientWebSocket restricts from being manually set.
+                }
+            }
+
+            foreach (var subProtocol in httpContext.WebSockets.WebSocketRequestedProtocols)
+            {
+                upstreamWebSocket.Options.AddSubProtocol(subProtocol);
+            }
+
+            await upstreamWebSocket.ConnectAsync(upstreamUri, httpContext.RequestAborted).ConfigureAwait(false);
+
+            using var downstreamWebSocket = await httpContext.WebSockets
+                .AcceptWebSocketAsync(upstreamWebSocket.SubProtocol)
+                .ConfigureAwait(false);
+
+            using var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(httpContext.RequestAborted);
+            var clientToUpstream = PumpWebSocketAsync(downstreamWebSocket, upstreamWebSocket, linkedCts);
+            var upstreamToClient = PumpWebSocketAsync(upstreamWebSocket, downstreamWebSocket, linkedCts);
+
+            await Task.WhenAll(clientToUpstream, upstreamToClient).ConfigureAwait(false);
+        }
+
+        private static async Task PumpWebSocketAsync(WebSocket source, WebSocket destination, CancellationTokenSource linkedCts)
+        {
+            var buffer = ArrayPool<byte>.Shared.Rent(WebSocketBufferSize);
+
+            try
+            {
+                var cancellationToken = linkedCts.Token;
+
+                while (source.State == WebSocketState.Open && !cancellationToken.IsCancellationRequested)
+                {
+                    var result = await source.ReceiveAsync(new ArraySegment<byte>(buffer), cancellationToken).ConfigureAwait(false);
+
+                    if (result.MessageType == WebSocketMessageType.Close)
+                    {
+                        var closeStatus = result.CloseStatus ?? WebSocketCloseStatus.NormalClosure;
+                        var closeDescription = closeStatus == WebSocketCloseStatus.Empty
+                            ? null
+                            : result.CloseStatusDescription;
+
+                        if (destination.State is WebSocketState.Open or WebSocketState.CloseReceived)
+                        {
+                            try
+                            {
+                                await destination.CloseOutputAsync(closeStatus, closeDescription, CancellationToken.None).ConfigureAwait(false);
+                            }
+                            catch (Exception ex) when (ex is WebSocketException or ObjectDisposedException or InvalidOperationException)
+                            {
+                                // Destination closed concurrently.
+                            }
+                        }
+
+                        linkedCts.CancelAfter(CloseHandshakeTimeout);
+                        return;
+                    }
+
+                    if (destination.State != WebSocketState.Open)
+                    {
+                        return;
+                    }
+
+                    await destination.SendAsync(
+                        new ArraySegment<byte>(buffer, 0, result.Count),
+                        result.MessageType,
+                        result.EndOfMessage,
+                        cancellationToken).ConfigureAwait(false);
+                }
+            }
+            catch (OperationCanceledException)
+            {
+                // Expected when peer disconnects or close handshake times out.
+            }
+            catch (WebSocketException)
+            {
+                // Abrupt disconnect on either side; cancel the reverse pump so no socket or task hangs.
+                try
+                {
+                    linkedCts.Cancel();
+                }
+                catch (ObjectDisposedException)
+                {
+                }
+            }
+            finally
+            {
+                ArrayPool<byte>.Shared.Return(buffer);
             }
         }
     }

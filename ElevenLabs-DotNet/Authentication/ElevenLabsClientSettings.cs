@@ -7,6 +7,7 @@ namespace ElevenLabs
 {
     public sealed class ElevenLabsClientSettings
     {
+        internal const string WS = "ws://";
         internal const string WSS = "wss://";
         internal const string Http = "http://";
         internal const string Https = "https://";
@@ -39,21 +40,37 @@ namespace ElevenLabs
             }
 
             var protocol = Https;
+            var wsProtocol = WSS;
 
-            if (domain.StartsWith(Http))
+            if (domain.StartsWith(Http, StringComparison.OrdinalIgnoreCase))
             {
                 protocol = Http;
-                domain = domain.Replace(Http, string.Empty);
+                wsProtocol = WS;
+                domain = domain[Http.Length..];
             }
-            else if (domain.StartsWith(Https))
+            else if (domain.StartsWith(Https, StringComparison.OrdinalIgnoreCase))
             {
                 protocol = Https;
-                domain = domain.Replace(Https, string.Empty);
+                wsProtocol = WSS;
+                domain = domain[Https.Length..];
+            }
+            else if (domain.StartsWith(WS, StringComparison.OrdinalIgnoreCase))
+            {
+                protocol = Http;
+                wsProtocol = WS;
+                domain = domain[WS.Length..];
+            }
+            else if (domain.StartsWith(WSS, StringComparison.OrdinalIgnoreCase))
+            {
+                protocol = Https;
+                wsProtocol = WSS;
+                domain = domain[WSS.Length..];
             }
 
+            domain = domain.TrimEnd('/');
             Domain = $"{protocol}{domain}";
             BaseRequestUrlFormat = $"{Domain}/{{0}}/{{1}}";
-            BaseWebSocketUrlFormat = $"{WSS}{ElevenLabsDomain}/{{0}}/{{1}}";
+            BaseWebSocketUrlFormat = $"{wsProtocol}{domain}/{{0}}/{{1}}";
         }
 
         public string Domain { get; }

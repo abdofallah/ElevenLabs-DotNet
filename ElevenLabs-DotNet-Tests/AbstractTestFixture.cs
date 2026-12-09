@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc.Testing;
@@ -27,7 +27,7 @@ namespace ElevenLabs.Tests
         {
             var webApplicationFactory = new TestProxyFactory();
             HttpClient = webApplicationFactory.CreateClient();
-            var domain = $"{HttpClient.BaseAddress?.Authority}:{HttpClient.BaseAddress?.Port}";
+            var domain = HttpClient.BaseAddress?.GetLeftPart(System.UriPartial.Authority);
             var settings = new ElevenLabsClientSettings(domain: domain);
             var auth = new ElevenLabsAuthentication(TestUserToken);
             ElevenLabsClient = new ElevenLabsClient(auth, settings, HttpClient);
