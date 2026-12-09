@@ -201,12 +201,12 @@ namespace ElevenLabs.TextToSpeech
                 throw new NullReferenceException(nameof(configuration));
             }
 
-            var endpoint = GetWebsocketUri($"{configuration.Voice.Id}/stream-input", configuration.ToQueryParams());
-            var websocket = new WebSocket(endpoint, new Dictionary<string, string>
+            var endpoint = GetWebsocketUri($"/{configuration.Voice.Id}/stream-input", configuration.ToQueryParams());
+            var websocket = client.WebSocketFactory(new Uri(endpoint), new Dictionary<string, string>
             {
-                { "User-Agent", "ElevenLabs-DotNet " },
+                { "User-Agent", "ElevenLabs-DotNet" },
                 { "xi-api-key", client.ElevenLabsAuthentication.ApiKey }
-            });
+            }, null);
             var session = new TextToSpeechSession(websocket, EnableDebug);
             var initializeSessionTcs = new TaskCompletionSource<bool>();
 
@@ -226,7 +226,7 @@ namespace ElevenLabs.TextToSpeech
             return session;
 
             void OnError(Exception e)
-                => initializeSessionTcs.SetException(e);
+                => initializeSessionTcs.TrySetException(e);
 
             void OnEventReceived(IServerEvent @event)
             {

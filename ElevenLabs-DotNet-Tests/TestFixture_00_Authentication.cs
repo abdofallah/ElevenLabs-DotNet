@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using NUnit.Framework;
 using System;
@@ -21,10 +21,26 @@ namespace ElevenLabs.Tests
         [Test]
         public void Test_01_GetAuthFromEnvironment()
         {
-            var auth = ElevenLabsAuthentication.LoadFromEnvironment();
-            Assert.IsNotNull(auth);
-            Assert.IsNotNull(auth.ApiKey);
-            Assert.IsNotEmpty(auth.ApiKey);
+            const string envVarName = "ELEVEN_LABS_API_KEY";
+            const string altEnvVarName = "ELEVENLABS_API_KEY";
+            var originalPrimary = Environment.GetEnvironmentVariable(envVarName);
+            var originalAlt = Environment.GetEnvironmentVariable(altEnvVarName);
+
+            try
+            {
+                Environment.SetEnvironmentVariable(envVarName, "key-env-test");
+                Environment.SetEnvironmentVariable(altEnvVarName, null);
+
+                var auth = ElevenLabsAuthentication.LoadFromEnvironment();
+                Assert.IsNotNull(auth);
+                Assert.IsNotNull(auth.ApiKey);
+                Assert.AreEqual("key-env-test", auth.ApiKey);
+            }
+            finally
+            {
+                Environment.SetEnvironmentVariable(envVarName, originalPrimary);
+                Environment.SetEnvironmentVariable(altEnvVarName, originalAlt);
+            }
         }
 
         [Test]

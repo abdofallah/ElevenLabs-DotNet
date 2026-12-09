@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Extensions;
 using System;
@@ -30,12 +30,12 @@ namespace ElevenLabs.SpeechToText
         internal event Action<Exception> OnError;
 
         private readonly object eventLock = new();
-        private readonly WebSocket websocketClient;
+        private readonly IWebSocketClient websocketClient;
         private readonly ConcurrentQueue<IServerEvent> events = new();
 
         private bool isCollectingEvents;
 
-        internal SpeechToTextSession(WebSocket webSocket, bool enableDebug)
+        internal SpeechToTextSession(IWebSocketClient webSocket, bool enableDebug)
         {
             websocketClient = webSocket;
             websocketClient.OnMessage += OnMessage;

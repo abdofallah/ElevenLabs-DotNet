@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Dubbing;
 using ElevenLabs.Extensions;
@@ -95,6 +95,12 @@ namespace ElevenLabs
         /// <see cref="HttpClient"/> to use when making calls to the API.
         /// </summary>
         internal HttpClient Client { get; }
+
+        /// <summary>
+        /// Factory used to create WebSocket transports for realtime endpoints.
+        /// </summary>
+        internal Func<Uri, System.Collections.Generic.IReadOnlyDictionary<string, string>, System.Collections.Generic.IReadOnlyList<string>, IWebSocketClient> WebSocketFactory { get; set; }
+            = static (uri, headers, subProtocols) => new WebSocket(uri, headers, subProtocols);
 
         /// <summary>
         /// The <see cref="JsonSerializationOptions"/> to use when making calls to the API.

@@ -30,12 +30,12 @@ namespace ElevenLabs.TextToSpeech
         internal event Action<Exception> OnError;
 
         private readonly object eventLock = new();
-        private readonly WebSocket websocketClient;
+        private readonly IWebSocketClient websocketClient;
         private readonly ConcurrentQueue<IWebsocketEvent> events = new();
 
         private bool isCollectingEvents;
 
-        internal TextToSpeechSession(WebSocket webSocket, bool enableDebug)
+        internal TextToSpeechSession(IWebSocketClient webSocket, bool enableDebug)
         {
             websocketClient = webSocket;
             websocketClient.OnMessage += OnMessage;

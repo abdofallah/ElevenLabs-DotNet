@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Extensions;
 using System;
@@ -54,7 +54,7 @@ namespace ElevenLabs.SpeechToText
             content.Add(new StringContent(request.TimestampsGranularity), "timestamps_granularity");
             content.Add(new StringContent(request.Diarize.ToString().ToLower()), "diarize");
 
-            using var postRequest = new HttpRequestMessage(HttpMethod.Post, GetUrl("speech-to-text"));
+            using var postRequest = new HttpRequestMessage(HttpMethod.Post, GetUrl());
             postRequest.Content = content;
 
             using var response = await client.Client.SendAsync(postRequest, cancellationToken);
@@ -79,11 +79,11 @@ namespace ElevenLabs.SpeechToText
             }
 
             var endpoint = GetWebsocketUri("/realtime", configuration.ToQueryParams());
-            var websocket = new WebSocket(endpoint, new Dictionary<string, string>
+            var websocket = client.WebSocketFactory(new Uri(endpoint), new Dictionary<string, string>
             {
                 { "User-Agent", "ElevenLabs-DotNet" },
                 { "xi-api-key", client.ElevenLabsAuthentication.ApiKey }
-            });
+            }, null);
 
             var session = new SpeechToTextSession(websocket, EnableDebug);
             var initializeSessionTcs = new TaskCompletionSource<bool>();
