@@ -1,13 +1,18 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
+using ElevenLabs.AudioIsolation;
 using ElevenLabs.Dubbing;
 using ElevenLabs.Extensions;
 using ElevenLabs.History;
 using ElevenLabs.Models;
+using ElevenLabs.PronunciationDictionaries;
+using ElevenLabs.SingleUseToken;
 using ElevenLabs.SoundGeneration;
 using ElevenLabs.SpeechToText;
+using ElevenLabs.TextToDialogue;
 using ElevenLabs.TextToSpeech;
 using ElevenLabs.User;
+using ElevenLabs.VoiceChanger;
 using ElevenLabs.VoiceGeneration;
 using ElevenLabs.Voices;
 using System;
@@ -60,6 +65,11 @@ namespace ElevenLabs
             VoiceGenerationEndpoint = new VoiceGenerationEndpoint(this);
             SoundGenerationEndpoint = new SoundGenerationEndpoint(this);
             DubbingEndpoint = new DubbingEndpoint(this);
+            VoiceChangerEndpoint = new VoiceChangerEndpoint(this);
+            AudioIsolationEndpoint = new AudioIsolationEndpoint(this);
+            TextToDialogueEndpoint = new TextToDialogueEndpoint(this);
+            PronunciationDictionariesEndpoint = new PronunciationDictionariesEndpoint(this);
+            SingleUseTokenEndpoint = new SingleUseTokenEndpoint(this);
         }
 
         ~ElevenLabsClient() => Dispose(false);
@@ -144,6 +154,16 @@ namespace ElevenLabs
         public SoundGenerationEndpoint SoundGenerationEndpoint { get; }
 
         public DubbingEndpoint DubbingEndpoint { get; }
+
+        public VoiceChangerEndpoint VoiceChangerEndpoint { get; }
+
+        public AudioIsolationEndpoint AudioIsolationEndpoint { get; }
+
+        public TextToDialogueEndpoint TextToDialogueEndpoint { get; }
+
+        public PronunciationDictionariesEndpoint PronunciationDictionariesEndpoint { get; }
+
+        public SingleUseTokenEndpoint SingleUseTokenEndpoint { get; }
 
         #endregion Endpoints
 

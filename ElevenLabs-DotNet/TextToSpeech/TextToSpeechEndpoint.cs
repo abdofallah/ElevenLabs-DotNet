@@ -92,30 +92,9 @@ namespace ElevenLabs.TextToSpeech
             {
                 await using var audioDataStream = new MemoryStream();
                 var accumulatedTranscriptData = new List<TimestampedTranscriptCharacter>();
-                await using var stream = await messageResponse.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-                using var reader = new StreamReader(stream);
 
-                while (await reader.ReadLineAsync(cancellationToken).ConfigureAwait(false) is { } line)
+                await messageResponse.ReadTimestampedStreamAsync<TranscriptionResponse>(async transcriptData =>
                 {
-                    const string data = "data: ";
-                    const string done = "[DONE]";
-
-                    if (line.StartsWith(data))
-                    {
-                        line = line[data.Length..];
-                    }
-
-                    if (line == done)
-                    {
-                        break;
-                    }
-
-                    if (string.IsNullOrWhiteSpace(line))
-                    {
-                        continue;
-                    }
-
-                    var transcriptData = JsonSerializer.Deserialize<TranscriptionResponse>(line, ElevenLabsClient.JsonSerializationOptions);
                     var timestampedTranscriptCharacters = (TimestampedTranscriptCharacter[])transcriptData.Alignment ?? [];
 
                     if (partialClipCallback != null)
@@ -136,7 +115,7 @@ namespace ElevenLabs.TextToSpeech
 
                     accumulatedTranscriptData.AddRange(timestampedTranscriptCharacters);
                     await audioDataStream.WriteAsync(transcriptData.AudioBytes, cancellationToken).ConfigureAwait(false);
-                }
+                }, cancellationToken).ConfigureAwait(false);
 
                 return new VoiceClip(clipId, request.Text, request.Voice, new ReadOnlyMemory<byte>(audioDataStream.GetBuffer(), 0, (int)audioDataStream.Length), request.OutputFormat.GetSampleRate())
                 {
@@ -146,51 +125,13 @@ namespace ElevenLabs.TextToSpeech
 
             async Task<VoiceClip> StreamAsync(HttpResponseMessage messageResponse)
             {
-                var totalBytesRead = 0;
-                var buffer = ArrayPool<byte>.Shared.Rent(8192);
+                var audioBytes = await messageResponse.ReadAudioStreamAsync(
+                    partialClipCallback == null
+                        ? null
+                        : chunk => partialClipCallback(new VoiceClip(clipId, request.Text, request.Voice, chunk, request.OutputFormat.GetSampleRate())),
+                    cancellationToken).ConfigureAwait(false);
 
-                try
-                {
-                    await using var audioDataStream = new MemoryStream();
-                    await using var responseStream = await messageResponse.Content.ReadAsStreamAsync(cancellationToken).ConfigureAwait(false);
-                    int bytesRead;
-
-                    while ((bytesRead = await responseStream.ReadAsync(buffer, cancellationToken).ConfigureAwait(false)) > 0)
-                    {
-                        var readBuffer = ArrayPool<byte>.Shared.Rent(bytesRead);
-                        try
-                        {
-                            Array.Copy(buffer, readBuffer, bytesRead);
-                            var readMemory = new ReadOnlyMemory<byte>(readBuffer, 0, bytesRead);
-                            await audioDataStream.WriteAsync(readMemory, cancellationToken).ConfigureAwait(false);
-
-                            if (partialClipCallback != null)
-                            {
-                                try
-                                {
-                                    var partialClip = new VoiceClip(clipId, request.Text, request.Voice, readMemory, request.OutputFormat.GetSampleRate());
-                                    await partialClipCallback(partialClip).ConfigureAwait(false);
-                                }
-                                catch (Exception e)
-                                {
-                                    Console.WriteLine(e);
-                                }
-                            }
-
-                            totalBytesRead += bytesRead;
-                        }
-                        finally
-                        {
-                            ArrayPool<byte>.Shared.Return(readBuffer);
-                        }
-                    }
-
-                    return new VoiceClip(clipId, request.Text, request.Voice, new ReadOnlyMemory<byte>(audioDataStream.GetBuffer(), 0, totalBytesRead), request.OutputFormat.GetSampleRate());
-                }
-                finally
-                {
-                    ArrayPool<byte>.Shared.Return(buffer);
-                }
+                return new VoiceClip(clipId, request.Text, request.Voice, audioBytes, request.OutputFormat.GetSampleRate());
             }
         }
 

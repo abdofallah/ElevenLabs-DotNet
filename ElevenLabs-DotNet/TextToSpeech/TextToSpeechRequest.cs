@@ -137,7 +137,9 @@ namespace ElevenLabs.TextToSpeech
             LanguageCode = languageCode;
             WithTimestamps = withTimestamps;
             Seed = seed;
+            PronunciationDictionaryLocators = pronunciationDictionaryLocators;
             ApplyTextNormalization = applyTextNormalization;
+            ApplyLanguageTextNormalization = applyLanguageTextNormalization;
         }
 
         [JsonPropertyName("text")]
@@ -189,8 +191,16 @@ namespace ElevenLabs.TextToSpeech
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public int? Seed { get; }
 
+        [JsonPropertyName("pronunciation_dictionary_locators")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public IReadOnlyList<PronunciationDictionaryLocator> PronunciationDictionaryLocators { get; }
+
         [JsonPropertyName("apply_text_normalization")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public TextNormalization? ApplyTextNormalization { get; }
+
+        [JsonPropertyName("apply_language_text_normalization")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? ApplyLanguageTextNormalization { get; }
     }
 }
