@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Extensions;
 using System;
@@ -15,6 +15,7 @@ namespace ElevenLabs.Dubbing
     /// <summary>
     /// Access to dubbing an audio or video file into a given language.
     /// </summary>
+    [Obsolete("Use DubbingProjectsEndpoint instead. The legacy /v1/dubbing routes are deprecated by ElevenLabs.")]
     public sealed class DubbingEndpoint(ElevenLabsClient client) : ElevenLabsBaseEndPoint(client)
     {
         protected override string Root => "dubbing";

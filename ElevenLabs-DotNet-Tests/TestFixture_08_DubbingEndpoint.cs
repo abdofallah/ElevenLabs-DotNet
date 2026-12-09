@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Dubbing;
 using NUnit.Framework;
@@ -8,6 +8,7 @@ using System.Threading.Tasks;
 
 namespace ElevenLabs.Tests
 {
+#pragma warning disable CS0618
     internal class TestFixture_08_DubbingEndpoint : AbstractTestFixture
     {
         [Test]
@@ -106,4 +107,5 @@ namespace ElevenLabs.Tests
             await ElevenLabsClient.DubbingEndpoint.DeleteDubbingProjectAsync(metadata.DubbingId);
         }
     }
+#pragma warning restore CS0618
 }

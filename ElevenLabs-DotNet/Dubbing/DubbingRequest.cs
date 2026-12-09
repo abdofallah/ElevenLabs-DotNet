@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
 using System.Collections.Generic;
@@ -6,6 +6,7 @@ using System.IO;
 
 namespace ElevenLabs.Dubbing
 {
+    [Obsolete("Use CreateDubbingProjectRequest with DubbingProjectsEndpoint instead.")]
     public sealed class DubbingRequest : IDisposable
     {
         public DubbingRequest(

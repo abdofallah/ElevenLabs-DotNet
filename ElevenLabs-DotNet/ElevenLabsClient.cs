@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Dubbing;
 using ElevenLabs.Extensions;
@@ -59,7 +59,10 @@ namespace ElevenLabs
             SpeechToTextEndpoint = new SpeechToTextEndpoint(this);
             VoiceGenerationEndpoint = new VoiceGenerationEndpoint(this);
             SoundGenerationEndpoint = new SoundGenerationEndpoint(this);
+#pragma warning disable CS0618
             DubbingEndpoint = new DubbingEndpoint(this);
+#pragma warning restore CS0618
+            DubbingProjectsEndpoint = new DubbingProjectsEndpoint(this);
         }
 
         ~ElevenLabsClient() => Dispose(false);
@@ -143,7 +146,12 @@ namespace ElevenLabs
 
         public SoundGenerationEndpoint SoundGenerationEndpoint { get; }
 
+#pragma warning disable CS0618
+        [Obsolete("Use DubbingProjectsEndpoint instead. The legacy /v1/dubbing routes are deprecated by ElevenLabs.")]
         public DubbingEndpoint DubbingEndpoint { get; }
+#pragma warning restore CS0618
+
+        public DubbingProjectsEndpoint DubbingProjectsEndpoint { get; }
 
         #endregion Endpoints
 
