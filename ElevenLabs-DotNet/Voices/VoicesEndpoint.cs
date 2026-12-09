@@ -33,20 +33,40 @@ namespace ElevenLabs.Voices
         /// <summary>
         /// Gets a list of all available voices for a user, and downloads all their settings.
         /// </summary>
-        /// <param name="cancellationToken"></param>
+        /// <param name="cancellationToken">Optional, <see cref="CancellationToken"/>.</param>
         /// <returns><see cref="IReadOnlyList{T}"/> of <see cref="Voice"/>s.</returns>
-        public async Task<IReadOnlyList<Voice>> GetAllVoicesAsync(CancellationToken cancellationToken = default)
-            => await GetAllVoicesAsync(true, cancellationToken).ConfigureAwait(false);
+        public async Task<IReadOnlyList<Voice>> GetAllVoicesAsync(CancellationToken cancellationToken)
+            => await GetAllVoicesAsync(true, null, cancellationToken).ConfigureAwait(false);
 
         /// <summary>
         /// Gets a list of all available voices for a user.
         /// </summary>
         /// <param name="downloadSettings">Whether to download all settings for the voices.</param>
-        /// <param name="cancellationToken"></param>
+        /// <param name="cancellationToken">Optional, <see cref="CancellationToken"/>.</param>
         /// <returns><see cref="IReadOnlyList{T}"/> of <see cref="Voice"/>s.</returns>
-        public async Task<IReadOnlyList<Voice>> GetAllVoicesAsync(bool downloadSettings, CancellationToken cancellationToken = default)
+        public async Task<IReadOnlyList<Voice>> GetAllVoicesAsync(bool downloadSettings, CancellationToken cancellationToken)
+            => await GetAllVoicesAsync(downloadSettings, null, cancellationToken).ConfigureAwait(false);
+
+        /// <summary>
+        /// Gets a list of all available voices for a user.
+        /// </summary>
+        /// <param name="downloadSettings">Whether to download all settings for the voices.</param>
+        /// <param name="showLegacy">Optional, if set to true, legacy premade voices will be included in responses.</param>
+        /// <param name="cancellationToken">Optional, <see cref="CancellationToken"/>.</param>
+        /// <returns><see cref="IReadOnlyList{T}"/> of <see cref="Voice"/>s.</returns>
+        public async Task<IReadOnlyList<Voice>> GetAllVoicesAsync(bool downloadSettings = true, bool? showLegacy = null, CancellationToken cancellationToken = default)
         {
-            using var response = await GetAsync(GetUrl(), cancellationToken).ConfigureAwait(false);
+            Dictionary<string, string> queryParameters = null;
+
+            if (showLegacy.HasValue)
+            {
+                queryParameters = new Dictionary<string, string>
+                {
+                    { "show_legacy", showLegacy.Value.ToString().ToLowerInvariant() }
+                };
+            }
+
+            using var response = await GetAsync(GetUrl(queryParameters: queryParameters), cancellationToken).ConfigureAwait(false);
             var voiceList = await response.DeserializeAsync<VoiceList>(EnableDebug, cancellationToken).ConfigureAwait(false);
 
             if (downloadSettings &&
@@ -102,7 +122,7 @@ namespace ElevenLabs.Voices
         /// Gets metadata about a specific voice.
         /// </summary>
         /// <param name="voiceId">The id of the <see cref="Voice"/> to get.</param>
-        /// <param name="withSettings">Should the response include the <see cref="VoiceSettings"/>?</param>
+        /// <param name="withSettings">Deprecated and ignored by the ElevenLabs API. Kept for backwards compatibility.</param>
         /// <param name="cancellationToken">Optional, <see cref="CancellationToken"/>.</param>
         /// <returns><see cref="Voice"/>.</returns>
         public async Task<Voice> GetVoiceAsync(string voiceId, bool withSettings = false, CancellationToken cancellationToken = default)
@@ -112,7 +132,7 @@ namespace ElevenLabs.Voices
                 throw new ArgumentNullException(nameof(voiceId));
             }
 
-            using var response = await GetAsync(GetUrl($"/{voiceId}?with_settings={withSettings.ToString().ToLower()}"), cancellationToken).ConfigureAwait(false);
+            using var response = await GetAsync(GetUrl($"/{voiceId}"), cancellationToken).ConfigureAwait(false);
             return await response.DeserializeAsync<Voice>(EnableDebug, cancellationToken).ConfigureAwait(false);
         }
 
@@ -130,7 +150,7 @@ namespace ElevenLabs.Voices
                 throw new ArgumentNullException(nameof(voiceId));
             }
 
-            using var payload = JsonSerializer.Serialize(voiceSettings).ToJsonStringContent();
+            using var payload = JsonSerializer.Serialize(voiceSettings, ElevenLabsClient.JsonSerializationOptions).ToJsonStringContent();
             using var response = await PostAsync(GetUrl($"/{voiceId}/settings/edit"), payload, cancellationToken).ConfigureAwait(false);
             await response.ReadAsStringAsync(EnableDebug, payload, cancellationToken).ConfigureAwait(false);
             return response.IsSuccessStatusCode;
@@ -177,11 +197,23 @@ namespace ElevenLabs.Voices
         /// <returns><see cref="Voice"/>.</returns>
         public async Task<Voice> AddVoiceAsync(VoiceRequest request, CancellationToken cancellationToken = default)
         {
+            ArgumentNullException.ThrowIfNull(request, nameof(request));
+
             using var payload = new MultipartFormDataContent();
 
             try
             {
                 payload.Add(new StringContent(request.Name), "name");
+
+                if (!string.IsNullOrWhiteSpace(request.Description))
+                {
+                    payload.Add(new StringContent(request.Description), "description");
+                }
+
+                if (request.RemoveBackgroundNoise.HasValue)
+                {
+                    payload.Add(new StringContent(request.RemoveBackgroundNoise.Value.ToString().ToLowerInvariant()), "remove_background_noise");
+                }
 
                 foreach (var (fileName, sample) in request.Samples)
                 {
@@ -190,7 +222,7 @@ namespace ElevenLabs.Voices
 
                 if (request.Labels != null)
                 {
-                    payload.Add(new StringContent(JsonSerializer.Serialize(request.Labels)), "labels");
+                    payload.Add(new StringContent(JsonSerializer.Serialize(request.Labels, ElevenLabsClient.JsonSerializationOptions)), "labels");
                 }
             }
             finally
@@ -212,49 +244,87 @@ namespace ElevenLabs.Voices
         /// <param name="labels">The labels to set on the <see cref="Voice"/> description.</param>
         /// <param name="cancellationToken">Optional, <see cref="CancellationToken"/>.</param>
         /// <returns>True, if voice was successfully edited.</returns>
-        public async Task<bool> EditVoiceAsync(Voice voice, IEnumerable<string> samplePaths = null, IReadOnlyDictionary<string, string> labels = null, CancellationToken cancellationToken = default)
+        public async Task<bool> EditVoiceAsync(Voice voice, IEnumerable<string> samplePaths, IReadOnlyDictionary<string, string> labels, CancellationToken cancellationToken)
+            => await EditVoiceAsync(voice, samplePaths, labels, null, null, null, cancellationToken).ConfigureAwait(false);
+
+        /// <summary>
+        /// Edit a voice created by you.
+        /// </summary>
+        /// <param name="voice">The <see cref="Voice"/> to edit.</param>
+        /// <param name="samplePaths">Optional, the full string paths of the <see cref="Sample"/>s to upload.</param>
+        /// <param name="labels">Optional, the labels to set on the <see cref="Voice"/>.</param>
+        /// <param name="description">Optional, a description of the voice.</param>
+        /// <param name="removeBackgroundNoise">Optional, if set will remove background noise for voice samples using the audio isolation model.</param>
+        /// <param name="moderateMetadata">Optional, run synchronous LLM moderation over the voice name and description when they change.</param>
+        /// <param name="cancellationToken">Optional, <see cref="CancellationToken"/>.</param>
+        /// <returns>True, if voice was successfully edited.</returns>
+        public async Task<bool> EditVoiceAsync(
+            Voice voice,
+            IEnumerable<string> samplePaths = null,
+            IReadOnlyDictionary<string, string> labels = null,
+            string description = null,
+            bool? removeBackgroundNoise = null,
+            bool? moderateMetadata = null,
+            CancellationToken cancellationToken = default)
         {
             using var payload = new MultipartFormDataContent();
 
             ArgumentNullException.ThrowIfNull(voice, nameof(voice));
-            ArgumentNullException.ThrowIfNull(samplePaths, nameof(samplePaths));
 
             payload.Add(new StringContent(voice.Name), "name");
 
-            var paths = samplePaths.Where(path => !string.IsNullOrWhiteSpace(path)).ToList();
-
-            if (paths.Any())
+            if (!string.IsNullOrWhiteSpace(description))
             {
-                foreach (var sample in paths)
-                {
-                    if (!File.Exists(sample))
-                    {
-                        Console.WriteLine($"No sample clip found at {sample}!");
-                        continue;
-                    }
+                payload.Add(new StringContent(description), "description");
+            }
 
-                    try
+            if (removeBackgroundNoise.HasValue)
+            {
+                payload.Add(new StringContent(removeBackgroundNoise.Value.ToString().ToLowerInvariant()), "remove_background_noise");
+            }
+
+            if (moderateMetadata.HasValue)
+            {
+                payload.Add(new StringContent(moderateMetadata.Value.ToString().ToLowerInvariant()), "moderate_metadata");
+            }
+
+            if (samplePaths != null)
+            {
+                var paths = samplePaths.Where(path => !string.IsNullOrWhiteSpace(path)).ToList();
+
+                if (paths.Any())
+                {
+                    foreach (var sample in paths)
                     {
-                        var fileBytes = await File.ReadAllBytesAsync(sample, cancellationToken);
-                        var content = new ByteArrayContent(fileBytes);
-                        content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
-                        content.Headers.ContentDisposition = new ContentDispositionHeaderValue("form-data")
+                        if (!File.Exists(sample))
                         {
-                            Name = "files",
-                            FileName = Path.GetFileName(sample)
-                        };
-                        payload.Add(content, "files", Path.GetFileName(sample));
-                    }
-                    catch (Exception e)
-                    {
-                        Console.WriteLine(e);
+                            Console.WriteLine($"No sample clip found at {sample}!");
+                            continue;
+                        }
+
+                        try
+                        {
+                            var fileBytes = await File.ReadAllBytesAsync(sample, cancellationToken);
+                            var content = new ByteArrayContent(fileBytes);
+                            content.Headers.ContentType = new MediaTypeHeaderValue("application/octet-stream");
+                            content.Headers.ContentDisposition = new ContentDispositionHeaderValue("form-data")
+                            {
+                                Name = "files",
+                                FileName = Path.GetFileName(sample)
+                            };
+                            payload.Add(content, "files", Path.GetFileName(sample));
+                        }
+                        catch (Exception e)
+                        {
+                            Console.WriteLine(e);
+                        }
                     }
                 }
             }
 
             if (labels != null)
             {
-                payload.Add(new StringContent(JsonSerializer.Serialize(labels)), "labels");
+                payload.Add(new StringContent(JsonSerializer.Serialize(labels, ElevenLabsClient.JsonSerializationOptions)), "labels");
             }
 
             using var response = await PostAsync(GetUrl($"/{voice.Id}/edit"), payload, cancellationToken).ConfigureAwait(false);

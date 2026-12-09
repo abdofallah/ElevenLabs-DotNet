@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System.Collections.Generic;
 using System.Text.Json.Serialization;
@@ -14,6 +14,10 @@ namespace ElevenLabs.Voices
         [JsonInclude]
         [JsonPropertyName("has_more")]
         public bool HasMore { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("total_count")]
+        public int TotalCount { get; private set; }
 
         [JsonInclude]
         [JsonPropertyName("last_sort_id")]
