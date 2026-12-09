@@ -12,10 +12,16 @@ namespace ElevenLabs.TextToSpeech
         public string AudioBase64 { get; private set; }
 
         [JsonIgnore]
-        public ReadOnlyMemory<byte> AudioBytes => Convert.FromBase64String(AudioBase64);
+        public ReadOnlyMemory<byte> AudioBytes => string.IsNullOrEmpty(AudioBase64)
+            ? ReadOnlyMemory<byte>.Empty
+            : Convert.FromBase64String(AudioBase64);
 
         [JsonInclude]
         [JsonPropertyName("alignment")]
         public Alignment Alignment { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("normalized_alignment")]
+        public Alignment NormalizedAlignment { get; private set; }
     }
 }

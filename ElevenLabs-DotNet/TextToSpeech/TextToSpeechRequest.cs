@@ -83,6 +83,13 @@ namespace ElevenLabs.TextToSpeech
         /// WARNING: This parameter can heavily increase the latency of the request.
         /// Currently only supported for Japanese.
         /// </param>
+        /// <param name="usePvcAsIvc">
+        /// Optional, whether to use the IVC version of a professional voice.
+        /// This may improve expressiveness and reduce latency.
+        /// </param>
+        /// <param name="audioEffects">
+        /// Optional, <see cref="AudioEffectsSpec"/> applied to the generated audio.
+        /// </param>
         public TextToSpeechRequest(
             Voice voice,
             string text,
@@ -96,10 +103,12 @@ namespace ElevenLabs.TextToSpeech
             string[] nextRequestIds = null,
             string languageCode = null,
             bool withTimestamps = false,
-            int? seed = null,
+            uint? seed = null,
             List<PronunciationDictionaryLocator> pronunciationDictionaryLocators = null,
             TextNormalization? applyTextNormalization = null,
-            bool? applyLanguageTextNormalization = null)
+            bool? applyLanguageTextNormalization = null,
+            bool? usePvcAsIvc = null,
+            AudioEffectsSpec audioEffects = null)
         {
             if (string.IsNullOrWhiteSpace(text))
             {
@@ -137,7 +146,17 @@ namespace ElevenLabs.TextToSpeech
             LanguageCode = languageCode;
             WithTimestamps = withTimestamps;
             Seed = seed;
+            if (pronunciationDictionaryLocators?.Count > 3)
+            {
+                pronunciationDictionaryLocators = pronunciationDictionaryLocators.GetRange(0, 3);
+            }
+            PronunciationDictionaryLocators = pronunciationDictionaryLocators;
             ApplyTextNormalization = applyTextNormalization;
+#pragma warning disable CS0618
+            ApplyLanguageTextNormalization = applyLanguageTextNormalization;
+#pragma warning restore CS0618
+            UsePvcAsIvc = usePvcAsIvc;
+            AudioEffects = audioEffects;
         }
 
         [JsonPropertyName("text")]
@@ -187,10 +206,31 @@ namespace ElevenLabs.TextToSpeech
 
         [JsonPropertyName("seed")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
-        public int? Seed { get; }
+        public uint? Seed { get; }
+
+        /// <remarks>
+        /// A list of pronunciation dictionary locators (id, version_id) to be applied to the text.
+        /// They will be applied in order. You may have up to 3 locators per request.
+        /// </remarks>
+        [JsonPropertyName("pronunciation_dictionary_locators")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public IReadOnlyList<PronunciationDictionaryLocator> PronunciationDictionaryLocators { get; }
 
         [JsonPropertyName("apply_text_normalization")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public TextNormalization? ApplyTextNormalization { get; }
+
+        [Obsolete("Deprecated in the ElevenLabs API. Use ApplyTextNormalization instead.")]
+        [JsonPropertyName("apply_language_text_normalization")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? ApplyLanguageTextNormalization { get; }
+
+        [JsonPropertyName("use_pvc_as_ivc")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? UsePvcAsIvc { get; }
+
+        [JsonPropertyName("audio_effects")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public AudioEffectsSpec AudioEffects { get; }
     }
 }
