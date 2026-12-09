@@ -201,7 +201,7 @@ namespace ElevenLabs.TextToSpeech
                 throw new NullReferenceException(nameof(configuration));
             }
 
-            var endpoint = GetWebsocketUri($"{configuration.Voice.Id}/stream-input", configuration.ToQueryParams());
+            var endpoint = GetWebsocketUri($"/{configuration.Voice.Id}/stream-input", configuration.ToQueryParams());
             var websocket = new WebSocket(endpoint, new Dictionary<string, string>
             {
                 { "User-Agent", "ElevenLabs-DotNet " },
