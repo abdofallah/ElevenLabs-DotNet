@@ -1,0 +1,21 @@
+name: OpenAPI 3.1.0 Drift Check
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Verify committed OpenAPI generated code is in sync
+        run: python3 tools/openapi-codegen/generate.py --check
+
+      - name: Detect drift against live ElevenLabs OpenAPI 3.1.0 specification
+        run: python3 tools/openapi-codegen/generate.py --drift-check --url https://api.elevenlabs.io/openapi.json

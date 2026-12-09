@@ -6,7 +6,7 @@
 [![NuGet version (ElevenLabs-DotNet-Proxy)](https://img.shields.io/nuget/v/ElevenLabs-DotNet-Proxy.svg?label=ElevenLabs-DotNet-Proxy&logo=nuget)](https://www.nuget.org/packages/ElevenLabs-DotNet-Proxy/)
 [![Nuget Publish](https://github.com/RageAgainstThePixel/ElevenLabs-DotNet/actions/workflows/Publish-Nuget.yml/badge.svg)](https://github.com/RageAgainstThePixel/ElevenLabs-DotNet/actions/workflows/Publish-Nuget.yml)
 
-A non-official [Eleven Labs](https://try.elevenlabs.io/rage-against-the-pixel) voice synthesis RESTful client.
+A non-official [ElevenLabs](https://try.elevenlabs.io/rage-against-the-pixel) modular .NET platform SDK suite.
 
 I am not affiliated with ElevenLabs and an account with api access is required.
 
@@ -14,27 +14,77 @@ I am not affiliated with ElevenLabs and an account with api access is required.
 
 ## Requirements
 
-- This library targets .NET 8.0 and above.
+- This library targets .NET 9.0 and above.
+- Core `ElevenLabs-DotNet` has zero external runtime NuGet dependencies.
 - It should work across console apps, winforms, wpf, asp.net, etc.
 - It should also work across Windows, Linux, and Mac.
+
+## Modular Package Catalog
+
+Install only the platform domains you need. Every companion package attaches directly to `ElevenLabsClient` via extension methods and shares its authentication, `HttpClient`, proxy settings, and JSON serialization options.
+
+| Package | Route Prefix(es) | Active Operations | Install Command |
+| :--- | :--- | :---: | :--- |
+| **`ElevenLabs-DotNet`** (Core) | `/v1/text-to-speech`, `/v1/speech-to-text`, `/v1/voices`, `/v2/voices`, `/v1/dubbing`, `/v1/sound-generation`, `/v1/audio-native`, `/v1/forced-alignment`, `/v1/history`, `/v1/models`, `/v1/user` | Core Audio + 5 Media Ops | `dotnet add package ElevenLabs-DotNet` |
+| **`ElevenLabs-DotNet.Agents`** | `/v1/convai` (+ Conversational AI WebSocket) | 244 | `dotnet add package ElevenLabs-DotNet.Agents` |
+| **`ElevenLabs-DotNet.Studio`** | `/v1/studio` | 23 | `dotnet add package ElevenLabs-DotNet.Studio` |
+| **`ElevenLabs-DotNet.Music`** | `/v1/music` (+ `multipart/mixed` & SSE) | 13 | `dotnet add package ElevenLabs-DotNet.Music` |
+| **`ElevenLabs-DotNet.Workspace`** | `/v1/workspace`, `/v1/workspaces` | 31 | `dotnet add package ElevenLabs-DotNet.Workspace` |
+| **`ElevenLabs-DotNet-Proxy`** | `/{version}/{**endpoint}` ASP.NET Core proxy | REST passthrough | `dotnet add package ElevenLabs-DotNet-Proxy` |
 
 ## Getting started
 
 ### Install from NuGet
 
-Install package [`ElevenLabs-DotNet` from Nuget](https://www.nuget.org/packages/ElevenLabs-DotNet/).  Here's how via command line:
+Install core package [`ElevenLabs-DotNet` from NuGet](https://www.nuget.org/packages/ElevenLabs-DotNet/) and any optional companion packages:
 
 ```powershell
 Install-Package ElevenLabs-DotNet
+Install-Package ElevenLabs-DotNet.Agents
+Install-Package ElevenLabs-DotNet.Studio
+Install-Package ElevenLabs-DotNet.Music
+Install-Package ElevenLabs-DotNet.Workspace
 ```
 
 ```terminal
 dotnet add package ElevenLabs-DotNet
+dotnet add package ElevenLabs-DotNet.Agents
+dotnet add package ElevenLabs-DotNet.Studio
+dotnet add package ElevenLabs-DotNet.Music
+dotnet add package ElevenLabs-DotNet.Workspace
+```
+
+### Using Companion Packages with `ElevenLabsClient`
+
+```csharp
+using ElevenLabs;
+using ElevenLabs.Agents;
+using ElevenLabs.Music;
+using ElevenLabs.Studio;
+using ElevenLabs.Workspace;
+
+using var client = new ElevenLabsClient();
+
+// Conversational AI & Agents (/v1/convai)
+var agents = await client.Agents().GetAgentsRouteAsync();
+await using var session = client.Agents().CreateConversationalAiSession("agent_id");
+
+// Studio Projects (/v1/studio)
+var projects = await client.Studio().GetProjectsAsync();
+
+// Music Generation (/v1/music) with multipart/mixed & SSE adapters
+var detailed = await client.Music().ComposeDetailedMultipartAsync(new() { Prompt = "Upbeat synthwave track" });
+
+// Workspace Administration (/v1/workspace, /v1/workspaces)
+var groups = await client.Workspace().GetGroupsEndpointAsync();
+
+// Core Audio Native (/v1/audio-native) & Forced Alignment (/v1/forced-alignment)
+var settings = await client.AudioNativeEndpoint.GetProjectSettingsAsync("project_id");
 ```
 
 > Looking to [use ElevenLabs in the Unity Game Engine](https://github.com/RageAgainstThePixel/com.rest.elevenlabs)? Check out our unity package on OpenUPM:
 >
->[![openupm](https://img.shields.io/npm/v/com.rest.elevenlabs?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/com.rest.elevenlabs/)
+> [![openupm](https://img.shields.io/npm/v/com.rest.elevenlabs?label=openupm&registry_uri=https://package.openupm.com)](https://openupm.com/packages/com.rest.elevenlabs/)
 
 ---
 
@@ -46,6 +96,7 @@ dotnet add package ElevenLabs-DotNet
 
 ### Table of Contents
 
+- [Modular Package Catalog](#modular-package-catalog)
 - [Authentication](#authentication)
 - [API Proxy](#api-proxy)
 - [Text to Speech](#text-to-speech)

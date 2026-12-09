@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <Title>ElevenLabs-DotNet.Workspace</Title>
+    <Product>ElevenLabs-DotNet.Workspace</Product>
+    <PackageId>ElevenLabs-DotNet.Workspace</PackageId>
+    <RootNamespace>ElevenLabs.Workspace</RootNamespace>
+    <Company>RageAgainstThePixel</Company>
+    <Authors>Stephen Hodgson</Authors>
+    <Description>ElevenLabs Workspace Administration (/v1/workspace and /v1/workspaces) companion package for ElevenLabs-DotNet.
+Provides typed endpoints for workspace invites, groups, members, secrets, webhooks, and resource sharing on top of ElevenLabsClient.
+    </Description>
+    <Copyright>2024</Copyright>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <RepositoryUrl>https://github.com/RageAgainstThePixel/ElevenLabs-DotNet</RepositoryUrl>
+    <PackageProjectUrl>https://github.com/RageAgainstThePixel/ElevenLabs-DotNet</PackageProjectUrl>
+    <PackageTags>ElevenLabs, AI, Workspace, Enterprise, Administration</PackageTags>
+    <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageIcon>ElevenLabsIcon.png</PackageIcon>
+    <IncludeSymbols>true</IncludeSymbols>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>4.0.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\ElevenLabs-DotNet\ElevenLabs-DotNet.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="..\ElevenLabs-DotNet\Assets\ElevenLabsIcon.png">
+      <Pack>true</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\README.md">
+      <Pack>true</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+    <None Include="..\LICENSE">
+      <Pack>true</Pack>
+      <PackagePath>\</PackagePath>
+    </None>
+  </ItemGroup>
+</Project>

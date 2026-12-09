@@ -1,0 +1,3032 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "ElevenLabs Music API (Split Subset)",
+    "version": "1.0"
+  },
+  "paths": {
+    "/v1/music": {
+      "post": {
+        "tags": [
+          "music-generation"
+        ],
+        "summary": "Compose Music",
+        "description": "Compose a song from a prompt or a composition plan.",
+        "operationId": "generate",
+        "parameters": [
+          {
+            "name": "output_format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "mp3_48000_128",
+                "mp3_48000_192",
+                "mp3_48000_240",
+                "mp3_48000_320",
+                "mp3_22050_32",
+                "mp3_24000_48",
+                "mp3_44100_32",
+                "mp3_44100_64",
+                "mp3_44100_96",
+                "mp3_44100_128",
+                "mp3_44100_192",
+                "pcm_8000",
+                "pcm_16000",
+                "pcm_22050",
+                "pcm_24000",
+                "pcm_32000",
+                "pcm_44100",
+                "pcm_48000",
+                "ulaw_8000",
+                "alaw_8000",
+                "opus_48000_32",
+                "opus_48000_64",
+                "opus_48000_96",
+                "opus_48000_128",
+                "opus_48000_192"
+              ],
+              "default": "auto",
+              "title": "Output format of the generated audio."
+            },
+            "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use \"auto\" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. "
+          },
+          {
+            "name": "enable_logging",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Enable request logging.",
+              "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.",
+              "default": true
+            },
+            "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers."
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Compose_music_v1_music_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The generated audio file in the format specified",
+            "content": {
+              "audio/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "song-id": {
+                "description": "Unique identifier for the generated song",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "music",
+        "x-fern-sdk-method-name": "compose"
+      }
+    },
+    "/v1/music/detailed": {
+      "post": {
+        "tags": [
+          "music-generation"
+        ],
+        "summary": "Compose Music With A Detailed Response",
+        "description": "Compose a song from a prompt or a composition plan.",
+        "operationId": "compose_detailed",
+        "parameters": [
+          {
+            "name": "output_format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "mp3_48000_128",
+                "mp3_48000_192",
+                "mp3_48000_240",
+                "mp3_48000_320",
+                "mp3_22050_32",
+                "mp3_24000_48",
+                "mp3_44100_32",
+                "mp3_44100_64",
+                "mp3_44100_96",
+                "mp3_44100_128",
+                "mp3_44100_192",
+                "pcm_8000",
+                "pcm_16000",
+                "pcm_22050",
+                "pcm_24000",
+                "pcm_32000",
+                "pcm_44100",
+                "pcm_48000",
+                "ulaw_8000",
+                "alaw_8000",
+                "opus_48000_32",
+                "opus_48000_64",
+                "opus_48000_96",
+                "opus_48000_128",
+                "opus_48000_192"
+              ],
+              "default": "auto",
+              "title": "Output format of the generated audio."
+            },
+            "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use \"auto\" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. "
+          },
+          {
+            "name": "enable_logging",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Enable request logging.",
+              "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.",
+              "default": true
+            },
+            "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers."
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Compose_Music_with_a_detailed_response_v1_music_detailed_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Multipart/mixed response with JSON metadata and binary audio file",
+            "content": {
+              "multipart/mixed": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary",
+                  "description": "Raw multipart/mixed response data that clients must parse. Contains two parts separated by boundary: 1) application/json part with composition_plan and song_metadata 2) audio/* part with binary audio data and Content-Disposition header"
+                }
+              }
+            },
+            "headers": {
+              "song-id": {
+                "description": "Unique identifier for the generated song",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "music",
+        "x-fern-sdk-method-name": "compose_detailed"
+      }
+    },
+    "/v1/music/detailed/stream": {
+      "post": {
+        "tags": [
+          "music-generation"
+        ],
+        "summary": "Stream Composed Music With A Detailed Response",
+        "description": "Stream a song and its detailed metadata using Server-Sent Events (SSE).",
+        "operationId": "compose_detailed_stream",
+        "parameters": [
+          {
+            "name": "output_format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "mp3_48000_128",
+                "mp3_48000_192",
+                "mp3_48000_240",
+                "mp3_48000_320",
+                "mp3_22050_32",
+                "mp3_24000_48",
+                "mp3_44100_32",
+                "mp3_44100_64",
+                "mp3_44100_96",
+                "mp3_44100_128",
+                "mp3_44100_192",
+                "pcm_8000",
+                "pcm_16000",
+                "pcm_22050",
+                "pcm_24000",
+                "pcm_32000",
+                "pcm_44100",
+                "pcm_48000",
+                "ulaw_8000",
+                "alaw_8000",
+                "opus_48000_32",
+                "opus_48000_64",
+                "opus_48000_96",
+                "opus_48000_128",
+                "opus_48000_192"
+              ],
+              "default": "auto",
+              "title": "Output format of the generated audio."
+            },
+            "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use \"auto\" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. "
+          },
+          {
+            "name": "enable_logging",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Enable request logging.",
+              "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.",
+              "default": true
+            },
+            "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers."
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Stream_composed_music_with_a_detailed_response_v1_music_detailed_stream_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Server-Sent Events for composition plan, song metadata, audio chunks with optional word timestamps and visual waveform, and completion.",
+            "content": {
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "SSE stream. Audio chunks are emitted as base64-encoded payloads in audio_chunk events, alongside `words_timestamps` and `waveform_visual` slices, each filled in only when its opt-in flag is set and sent as an empty list otherwise. Joining the `waveform_visual` slices in arrival order gives the visual waveform of the whole song."
+                }
+              }
+            },
+            "headers": {
+              "song-id": {
+                "description": "Unique identifier for the generated song",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "music",
+        "x-fern-sdk-method-name": "compose_detailed_stream",
+        "x-fern-streaming": true
+      }
+    },
+    "/v1/music/finetunes": {
+      "get": {
+        "tags": [
+          "music-finetunes"
+        ],
+        "summary": "Get Music Finetunes",
+        "description": "List music finetunes accessible to you (your own, workspace-shared, and ElevenLabs-curated), with optional filtering, sorting, and cursor pagination.",
+        "operationId": "get_finetunes",
+        "parameters": [
+          {
+            "name": "cursor",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Used for fetching the next page. Cursor is returned in the response.",
+              "title": "Cursor"
+            },
+            "description": "Used for fetching the next page. Cursor is returned in the response."
+          },
+          {
+            "name": "page_size",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 150,
+              "minimum": 1,
+              "description": "How many finetunes to return. Max 150, default 50.",
+              "default": 50,
+              "title": "Page Size"
+            },
+            "description": "How many finetunes to return. Max 150, default 50."
+          },
+          {
+            "name": "visibility",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/FinetuneVisibility"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by visibility. 'private' returns private finetunes; 'workspace' returns workspace-shared finetunes; 'public' returns public finetunes, which are currently ElevenLabs curated finetunes. Omit to return all accessible finetunes.",
+              "title": "Visibility"
+            },
+            "description": "Filter by visibility. 'private' returns private finetunes; 'workspace' returns workspace-shared finetunes; 'public' returns public finetunes, which are currently ElevenLabs curated finetunes. Omit to return all accessible finetunes."
+          },
+          {
+            "name": "created_by",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/FinetuneCreatedBy"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Filter by creator. 'self' returns finetunes you created; 'workspace' returns finetunes created by workspace teammates; 'elevenlabs' returns ElevenLabs curated finetunes. Omit to return finetunes from all creators.",
+              "title": "Created By"
+            },
+            "description": "Filter by creator. 'self' returns finetunes you created; 'workspace' returns finetunes created by workspace teammates; 'elevenlabs' returns ElevenLabs curated finetunes. Omit to return finetunes from all creators."
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "created_at",
+                "name"
+              ],
+              "type": "string",
+              "description": "Sort by field (created_at or name)",
+              "default": "created_at",
+              "title": "Sort"
+            },
+            "description": "Sort by field (created_at or name)"
+          },
+          {
+            "name": "sort_direction",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "asc",
+                "desc"
+              ],
+              "type": "string",
+              "description": "Sort direction (asc or desc)",
+              "default": "desc",
+              "title": "Sort Direction"
+            },
+            "description": "Sort direction (asc or desc)"
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicFinetunePageResponseModel"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "music",
+          "finetunes"
+        ],
+        "x-fern-sdk-method-name": "list"
+      },
+      "post": {
+        "tags": [
+          "music-finetunes"
+        ],
+        "summary": "Create Music Finetune",
+        "description": "Create a new music finetune",
+        "operationId": "create_finetune",
+        "parameters": [
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Create_Music_Finetune_v1_music_finetunes_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicFinetuneResponseModel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing permissions to manage music finetunes."
+          },
+          "404": {
+            "description": "Finetune not found."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "music",
+          "finetunes"
+        ],
+        "x-fern-sdk-method-name": "create"
+      }
+    },
+    "/v1/music/finetunes/{finetune_id}": {
+      "get": {
+        "tags": [
+          "music-finetunes"
+        ],
+        "summary": "Get Music Finetune",
+        "description": "Get a music finetune.",
+        "operationId": "get_finetune",
+        "parameters": [
+          {
+            "name": "finetune_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Finetune Id"
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicFinetuneResponseModel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing permissions to manage music finetunes."
+          },
+          "404": {
+            "description": "Finetune not found."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "music",
+          "finetunes"
+        ],
+        "x-fern-sdk-method-name": "get"
+      },
+      "patch": {
+        "tags": [
+          "music-finetunes"
+        ],
+        "summary": "Update Music Finetune",
+        "description": "Update a music finetune.",
+        "operationId": "update_finetune",
+        "parameters": [
+          {
+            "name": "finetune_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Finetune Id"
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UpdateMusicFinetuneRequestModel"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicFinetuneResponseModel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing permissions to manage music finetunes."
+          },
+          "404": {
+            "description": "Finetune not found."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "music",
+          "finetunes"
+        ],
+        "x-fern-sdk-method-name": "update"
+      },
+      "delete": {
+        "tags": [
+          "music-finetunes"
+        ],
+        "summary": "Delete Music Finetune",
+        "description": "Delete a music finetune",
+        "operationId": "delete_finetune",
+        "parameters": [
+          {
+            "name": "finetune_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Finetune Id"
+            }
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicFinetuneResponseModel"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Missing permissions to manage music finetunes."
+          },
+          "404": {
+            "description": "Finetune not found."
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "music",
+          "finetunes"
+        ],
+        "x-fern-sdk-method-name": "delete"
+      }
+    },
+    "/v1/music/plan": {
+      "post": {
+        "tags": [
+          "music-generation"
+        ],
+        "summary": "Generate Composition Plan",
+        "description": "Generate a composition plan from a prompt.",
+        "operationId": "compose_plan",
+        "parameters": [
+          {
+            "name": "enable_logging",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Enable request logging.",
+              "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.",
+              "default": true
+            },
+            "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers."
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Generate_composition_plan_v1_music_plan_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/MusicPrompt"
+                    },
+                    {
+                      "$ref": "#/components/schemas/CompositionPlan"
+                    }
+                  ],
+                  "title": "Response Generate Composition Plan V1 Music Plan Post"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": [
+          "music",
+          "composition_plan"
+        ],
+        "x-fern-sdk-method-name": "create"
+      }
+    },
+    "/v1/music/stem-separation": {
+      "post": {
+        "tags": [
+          "music-generation"
+        ],
+        "summary": "Stem Separation",
+        "description": "Separate an audio file into individual stems. This endpoint might have high latency, depending on the length of the audio file.",
+        "operationId": "separate_song_stems",
+        "parameters": [
+          {
+            "name": "output_format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/AllowedOutputFormats",
+              "title": "Output format of the generated audio.",
+              "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the \u03bc-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.",
+              "enum": [
+                "mp3_22050_32",
+                "mp3_24000_48",
+                "mp3_44100_32",
+                "mp3_44100_64",
+                "mp3_44100_96",
+                "mp3_44100_128",
+                "mp3_44100_192",
+                "pcm_8000",
+                "pcm_16000",
+                "pcm_22050",
+                "pcm_24000",
+                "pcm_32000",
+                "pcm_44100",
+                "pcm_48000",
+                "ulaw_8000",
+                "alaw_8000",
+                "opus_48000_32",
+                "opus_48000_64",
+                "opus_48000_96",
+                "opus_48000_128",
+                "opus_48000_192"
+              ],
+              "default": "mp3_44100_128"
+            },
+            "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the \u03bc-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs."
+          },
+          {
+            "name": "enable_logging",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Enable request logging.",
+              "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.",
+              "default": true
+            },
+            "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers."
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Stem_separation_v1_music_stem_separation_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "ZIP archive containing separated audio stems. Each stem is provided as a separate audio file in the requested output format.",
+            "content": {
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                },
+                "example": "Binary ZIP file containing files like: vocals.mp3, drums.mp3, bass.mp3, guitar.mp3, piano.mp3, other.mp3"
+              }
+            },
+            "headers": {
+              "Content-Disposition": {
+                "description": "Attachment header with filename",
+                "schema": {
+                  "type": "string",
+                  "example": "attachment; filename=stems.zip"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "music",
+        "x-fern-sdk-method-name": "separate_stems"
+      }
+    },
+    "/v1/music/stream": {
+      "post": {
+        "tags": [
+          "music-generation"
+        ],
+        "summary": "Stream Composed Music",
+        "description": "Stream a composed song from a prompt or a composition plan.",
+        "operationId": "stream_compose",
+        "parameters": [
+          {
+            "name": "output_format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "auto",
+                "mp3_48000_128",
+                "mp3_48000_192",
+                "mp3_48000_240",
+                "mp3_48000_320",
+                "mp3_22050_32",
+                "mp3_24000_48",
+                "mp3_44100_32",
+                "mp3_44100_64",
+                "mp3_44100_96",
+                "mp3_44100_128",
+                "mp3_44100_192",
+                "pcm_8000",
+                "pcm_16000",
+                "pcm_22050",
+                "pcm_24000",
+                "pcm_32000",
+                "pcm_44100",
+                "pcm_48000",
+                "ulaw_8000",
+                "alaw_8000",
+                "opus_48000_32",
+                "opus_48000_64",
+                "opus_48000_96",
+                "opus_48000_128",
+                "opus_48000_192"
+              ],
+              "default": "auto",
+              "title": "Output format of the generated audio."
+            },
+            "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. Use \"auto\" (the default) to let the API pick the best format for the selected model: mp3_44100_128 for v1 models and mp3_48000_192 for v2 models. "
+          },
+          {
+            "name": "enable_logging",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Enable request logging.",
+              "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.",
+              "default": true
+            },
+            "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers."
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Stream_composed_music_v1_music_stream_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Streaming audio data in the format specified",
+            "content": {
+              "audio/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "song-id": {
+                "description": "Unique identifier for the generated song",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "music",
+        "x-fern-sdk-method-name": "stream",
+        "x-fern-streaming": true
+      }
+    },
+    "/v1/music/upload": {
+      "post": {
+        "tags": [
+          "music-generation"
+        ],
+        "summary": "Upload Music",
+        "description": "Upload a music file to be later used for inpainting. Price for uploading is the same as the one for song generation. All uploaded content gets inspected for copyright infringement. If copyrighted content is detected, half of the request cost is still charged.",
+        "operationId": "upload_song",
+        "parameters": [
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Upload_music_v1_music_upload_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successfully uploaded music file with optional composition plan",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MusicUploadResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        },
+        "x-fern-sdk-group-name": "music",
+        "x-fern-sdk-method-name": "upload"
+      }
+    },
+    "/v1/music/video-to-music": {
+      "post": {
+        "tags": [
+          "video-to-music"
+        ],
+        "summary": "Video To Music",
+        "description": "Generate background music from one or more video files. Videos are combined in order. Optional description and style tags influence the generated music.",
+        "operationId": "video_to_music",
+        "parameters": [
+          {
+            "name": "output_format",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "$ref": "#/components/schemas/AllowedOutputFormats",
+              "title": "Output format of the generated audio.",
+              "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the \u03bc-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs.",
+              "enum": [
+                "mp3_22050_32",
+                "mp3_24000_48",
+                "mp3_44100_32",
+                "mp3_44100_64",
+                "mp3_44100_96",
+                "mp3_44100_128",
+                "mp3_44100_192",
+                "pcm_8000",
+                "pcm_16000",
+                "pcm_22050",
+                "pcm_24000",
+                "pcm_32000",
+                "pcm_44100",
+                "pcm_48000",
+                "ulaw_8000",
+                "alaw_8000",
+                "opus_48000_32",
+                "opus_48000_64",
+                "opus_48000_96",
+                "opus_48000_128",
+                "opus_48000_192"
+              ],
+              "default": "mp3_44100_128"
+            },
+            "description": "Output format of the generated audio. Formatted as codec_sample_rate_bitrate. So an mp3 with 22.05kHz sample rate at 32kbs is represented as mp3_22050_32. MP3 with 192kbps bitrate requires you to be subscribed to Creator tier or above. PCM with 44.1kHz sample rate requires you to be subscribed to Pro tier or above. Note that the \u03bc-law format (sometimes written mu-law, often approximated as u-law) is commonly used for Twilio audio inputs."
+          },
+          {
+            "name": "enable_logging",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "boolean",
+              "title": "Enable request logging.",
+              "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers.",
+              "default": true
+            },
+            "description": "When enable_logging is set to false zero retention mode will be used for the request. Zero retention mode may only be used by enterprise customers."
+          },
+          {
+            "name": "xi-api-key",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website.",
+              "title": "Xi-Api-Key"
+            },
+            "description": "Your API key. This is required by most endpoints to access our API programmatically. You can view your xi-api-key using the 'Profile' tab on the website."
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_Video_to_Music_v1_music_video_to_music_post"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Generated audio file matching the video. Content-Type and file extension depend on the output_format parameter (default mp3).",
+            "content": {
+              "audio/*": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              },
+              "application/zip": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            },
+            "headers": {
+              "song-id": {
+                "description": "Unique identifier for the generated song",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Subscription required."
+          },
+          "422": {
+            "description": "Validation error (e.g. invalid or missing videos)."
+          }
+        },
+        "x-fern-sdk-group-name": "music",
+        "x-fern-sdk-method-name": "video_to_music"
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AllowedOutputFormats": {
+        "type": "string",
+        "enum": [
+          "mp3_22050_32",
+          "mp3_24000_48",
+          "mp3_44100_32",
+          "mp3_44100_64",
+          "mp3_44100_96",
+          "mp3_44100_128",
+          "mp3_44100_192",
+          "pcm_8000",
+          "pcm_16000",
+          "pcm_22050",
+          "pcm_24000",
+          "pcm_32000",
+          "pcm_44100",
+          "pcm_48000",
+          "ulaw_8000",
+          "alaw_8000",
+          "opus_48000_32",
+          "opus_48000_64",
+          "opus_48000_96",
+          "opus_48000_128",
+          "opus_48000_192"
+        ]
+      },
+      "AudioRefChunk": {
+        "properties": {
+          "song_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Song Id",
+            "description": "The ID of the song to source the chunk from. You can find the song ID in the response headers when you generate a song."
+          },
+          "range": {
+            "$ref": "#/components/schemas/TimeRange",
+            "description": "The time range to extract from the song."
+          }
+        },
+        "type": "object",
+        "required": [
+          "song_id",
+          "range"
+        ],
+        "title": "AudioRefChunk"
+      },
+      "Body_Compose_Music_with_a_detailed_response_v1_music_detailed_post": {
+        "properties": {
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt",
+            "description": "A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`."
+          },
+          "generation_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicGenerationMode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional generation mode hint for prompt-based music generation. Can only be used with `prompt`.",
+            "x-fern-ignore": true
+          },
+          "music_prompt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicPrompt"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A music prompt. Deprecated. Use `composition_plan` instead.",
+            "deprecated": true,
+            "x-fern-ignore": true
+          },
+          "lyrics_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics Text",
+            "description": "The lyrics text to use for the generation.",
+            "x-fern-ignore": true
+          },
+          "composition_plan": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/MusicPrompt"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CompositionPlan"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition Plan",
+            "description": "A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`."
+          },
+          "music_length_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 600000.0,
+                "minimum": 3000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Music Length Ms",
+            "description": "The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+          },
+          "model_id": {
+            "$ref": "#/components/schemas/MusicModelID",
+            "description": "The model to use for the generation.",
+            "default": "music_v1"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "description": "Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt."
+          },
+          "force_instrumental": {
+            "type": "boolean",
+            "title": "Force Instrumental",
+            "description": "If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.",
+            "default": false
+          },
+          "finetune_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finetune Id",
+            "description": "The ID of the finetune to use for the generation"
+          },
+          "finetune_strength": {
+            "type": "number",
+            "maximum": 2.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Finetune Strength",
+            "description": "How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.",
+            "default": 1.0,
+            "x-fern-ignore": true
+          },
+          "use_phonetic_names": {
+            "type": "boolean",
+            "title": "Use Phonetic Names",
+            "description": "If true, proper names in the prompt will be phonetically spelled in the lyrics for better pronunciation by the music model. The original names will be restored in word timestamps.",
+            "default": false,
+            "x-fern-ignore": true
+          },
+          "respect_sections_durations": {
+            "type": "boolean",
+            "title": "Respect Sections Durations",
+            "description": "Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.",
+            "default": true
+          },
+          "store_for_inpainting": {
+            "type": "boolean",
+            "title": "Store For Inpainting",
+            "description": "Whether to store the generated song for inpainting.",
+            "default": false
+          },
+          "with_timestamps": {
+            "type": "boolean",
+            "title": "With Timestamps",
+            "description": "Whether to return the timestamps of the words in the generated song.",
+            "default": false
+          },
+          "with_waveform_visual": {
+            "type": "boolean",
+            "title": "With Waveform Visual",
+            "description": "Whether to return the visual waveform of the generated song.",
+            "default": false
+          },
+          "sign_with_c2pa": {
+            "type": "boolean",
+            "title": "Sign With C2Pa",
+            "description": "Whether to sign the generated song with C2PA. Applicable only for mp3 files.",
+            "default": false
+          },
+          "model_style_prefix": {
+            "type": "string",
+            "enum": [
+              "music",
+              "sfx"
+            ],
+            "title": "Model Style Prefix",
+            "default": "music",
+            "x-fern-ignore": true
+          }
+        },
+        "type": "object",
+        "title": "Body_Compose_Music_with_a_detailed_response_v1_music_detailed_post"
+      },
+      "Body_Compose_music_v1_music_post": {
+        "properties": {
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt",
+            "description": "A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`."
+          },
+          "generation_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicGenerationMode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional generation mode hint for prompt-based music generation. Can only be used with `prompt`.",
+            "x-fern-ignore": true
+          },
+          "music_prompt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicPrompt"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A music prompt. Deprecated. Use `composition_plan` instead.",
+            "deprecated": true,
+            "x-fern-ignore": true
+          },
+          "lyrics_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics Text",
+            "description": "The lyrics text to use for the generation.",
+            "x-fern-ignore": true
+          },
+          "composition_plan": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/MusicPrompt"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CompositionPlan"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition Plan",
+            "description": "A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`."
+          },
+          "music_length_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 600000.0,
+                "minimum": 3000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Music Length Ms",
+            "description": "The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+          },
+          "model_id": {
+            "$ref": "#/components/schemas/MusicModelID",
+            "description": "The model to use for the generation.",
+            "default": "music_v1"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "description": "Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt."
+          },
+          "force_instrumental": {
+            "type": "boolean",
+            "title": "Force Instrumental",
+            "description": "If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.",
+            "default": false
+          },
+          "finetune_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finetune Id",
+            "description": "The ID of the finetune to use for the generation"
+          },
+          "finetune_strength": {
+            "type": "number",
+            "maximum": 2.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Finetune Strength",
+            "description": "How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.",
+            "default": 1.0,
+            "x-fern-ignore": true
+          },
+          "use_phonetic_names": {
+            "type": "boolean",
+            "title": "Use Phonetic Names",
+            "description": "If true, proper names in the prompt will be phonetically spelled in the lyrics for better pronunciation by the music model. The original names will be restored in word timestamps.",
+            "default": false,
+            "x-fern-ignore": true
+          },
+          "respect_sections_durations": {
+            "type": "boolean",
+            "title": "Respect Sections Durations",
+            "description": "Controls how strictly section durations in the `composition_plan` are enforced. Only used with `composition_plan` and only applies to `music_v1`; for `music_v2` and `music_v2_5` section durations are always enforced and this is ignored. When false for `music_v1`, the model may adjust individual section durations for better quality and latency, while preserving the total song duration from the plan.",
+            "default": true
+          },
+          "store_for_inpainting": {
+            "type": "boolean",
+            "title": "Store For Inpainting",
+            "description": "Whether to store the generated song for inpainting.",
+            "default": false
+          },
+          "sign_with_c2pa": {
+            "type": "boolean",
+            "title": "Sign With C2Pa",
+            "description": "Whether to sign the generated song with C2PA. Applicable only for mp3 files.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Body_Compose_music_v1_music_post"
+      },
+      "Body_Create_Music_Finetune_v1_music_finetunes_post": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 200,
+            "minLength": 5,
+            "title": "Name",
+            "description": "Name for the finetune (5-200 characters)."
+          },
+          "primary_genre": {
+            "type": "string",
+            "title": "Primary Genre",
+            "description": "Primary musical genre of the finetune."
+          },
+          "files": {
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Files",
+            "description": "Audio files to train on.",
+            "default": []
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "description": "Tags to associate with the finetune.",
+            "default": []
+          },
+          "visibility": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "private",
+                  "workspace"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visibility",
+            "description": "Finetune visibility. Only 'private' and 'workspace' can be set."
+          },
+          "model_id": {
+            "$ref": "#/components/schemas/MusicModelID",
+            "description": "The model to create a finetune for.",
+            "default": "music_v1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "primary_genre"
+        ],
+        "title": "Body_Create_Music_Finetune_v1_music_finetunes_post"
+      },
+      "Body_Generate_composition_plan_v1_music_plan_post": {
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 4100,
+            "title": "Prompt",
+            "description": "A simple text prompt to compose a plan from."
+          },
+          "music_length_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 600000.0,
+                "minimum": 3000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Music Length Ms",
+            "description": "The length of the composition plan to generate in milliseconds. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+          },
+          "source_composition_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicPrompt"
+              },
+              {
+                "$ref": "#/components/schemas/CompositionPlan"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Source Composition Plan",
+            "description": "An optional composition plan to use as a source for the new composition plan."
+          },
+          "model_id": {
+            "$ref": "#/components/schemas/MusicModelID",
+            "description": "The model to use for the generation.",
+            "default": "music_v1"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt"
+        ],
+        "title": "Body_Generate_composition_plan_v1_music_plan_post"
+      },
+      "Body_Stem_separation_v1_music_stem_separation_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File",
+            "description": "The audio file to separate into stems.",
+            "format": "binary"
+          },
+          "stem_variation_id": {
+            "type": "string",
+            "enum": [
+              "two_stems_v1",
+              "six_stems_v1"
+            ],
+            "title": "Stem Variation Id",
+            "description": "The id of the stem variation to use.",
+            "default": "six_stems_v1"
+          },
+          "sign_with_c2pa": {
+            "type": "boolean",
+            "title": "Sign With C2Pa",
+            "description": "Whether to sign the generated song with C2PA. Applicable only for mp3 files.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_Stem_separation_v1_music_stem_separation_post"
+      },
+      "Body_Stream_composed_music_v1_music_stream_post": {
+        "properties": {
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt",
+            "description": "A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`."
+          },
+          "generation_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicGenerationMode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional generation mode hint for prompt-based music generation. Can only be used with `prompt`.",
+            "x-fern-ignore": true
+          },
+          "music_prompt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicPrompt"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A music prompt. Deprecated. Use `composition_plan` instead.",
+            "deprecated": true,
+            "x-fern-ignore": true
+          },
+          "lyrics_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics Text",
+            "description": "The lyrics text to use for the generation.",
+            "x-fern-ignore": true
+          },
+          "composition_plan": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/MusicPrompt"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CompositionPlan"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition Plan",
+            "description": "A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`."
+          },
+          "music_length_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 600000.0,
+                "minimum": 3000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Music Length Ms",
+            "description": "The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+          },
+          "model_id": {
+            "$ref": "#/components/schemas/MusicModelID",
+            "description": "The model to use for the generation.",
+            "default": "music_v1"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "description": "Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt."
+          },
+          "force_instrumental": {
+            "type": "boolean",
+            "title": "Force Instrumental",
+            "description": "If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.",
+            "default": false
+          },
+          "finetune_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finetune Id",
+            "description": "The ID of the finetune to use for the generation"
+          },
+          "finetune_strength": {
+            "type": "number",
+            "maximum": 2.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Finetune Strength",
+            "description": "How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.",
+            "default": 1.0,
+            "x-fern-ignore": true
+          },
+          "use_phonetic_names": {
+            "type": "boolean",
+            "title": "Use Phonetic Names",
+            "description": "If true, proper names in the prompt will be phonetically spelled in the lyrics for better pronunciation by the music model. The original names will be restored in word timestamps.",
+            "default": false,
+            "x-fern-ignore": true
+          },
+          "store_for_inpainting": {
+            "type": "boolean",
+            "title": "Store For Inpainting",
+            "description": "Whether to store the generated song for inpainting.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Body_Stream_composed_music_v1_music_stream_post"
+      },
+      "Body_Stream_composed_music_with_a_detailed_response_v1_music_detailed_stream_post": {
+        "properties": {
+          "prompt": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Prompt",
+            "description": "A simple text prompt to generate a song from. Cannot be used in conjunction with `composition_plan`."
+          },
+          "generation_mode": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicGenerationMode"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional generation mode hint for prompt-based music generation. Can only be used with `prompt`.",
+            "x-fern-ignore": true
+          },
+          "music_prompt": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicPrompt"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A music prompt. Deprecated. Use `composition_plan` instead.",
+            "deprecated": true,
+            "x-fern-ignore": true
+          },
+          "lyrics_text": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4000
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lyrics Text",
+            "description": "The lyrics text to use for the generation.",
+            "x-fern-ignore": true
+          },
+          "composition_plan": {
+            "anyOf": [
+              {
+                "oneOf": [
+                  {
+                    "$ref": "#/components/schemas/MusicPrompt"
+                  },
+                  {
+                    "$ref": "#/components/schemas/CompositionPlan"
+                  }
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition Plan",
+            "description": "A detailed composition plan to guide music generation. Cannot be used in conjunction with `prompt`."
+          },
+          "music_length_ms": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 600000.0,
+                "minimum": 3000.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Music Length Ms",
+            "description": "The length of the song to generate in milliseconds. Used only in conjunction with `prompt`. Must be between 3000ms and 600000ms. Optional - if not provided, the model will choose a length based on the prompt."
+          },
+          "model_id": {
+            "$ref": "#/components/schemas/MusicModelID",
+            "description": "The model to use for the generation.",
+            "default": "music_v1"
+          },
+          "seed": {
+            "anyOf": [
+              {
+                "type": "integer",
+                "maximum": 2147483647.0,
+                "minimum": 0.0
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Seed",
+            "description": "Random seed to initialize the music generation process. Providing the same seed with the same parameters can help achieve more consistent results, but exact reproducibility is not guaranteed and outputs may change across system updates. Cannot be used in conjunction with prompt."
+          },
+          "force_instrumental": {
+            "type": "boolean",
+            "title": "Force Instrumental",
+            "description": "If true, guarantees that the generated song will be instrumental. If false, the song may or may not be instrumental depending on the `prompt`. Can only be used with `prompt`.",
+            "default": false
+          },
+          "finetune_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finetune Id",
+            "description": "The ID of the finetune to use for the generation"
+          },
+          "finetune_strength": {
+            "type": "number",
+            "maximum": 2.0,
+            "exclusiveMinimum": 0.0,
+            "title": "Finetune Strength",
+            "description": "How strongly the finetune influences the generation. Defaults to 1.0 (full strength). Lower values soften the influence of the finetune, leaving more room for prompt-level steering. Only meaningful when `finetune_id` is also provided.",
+            "default": 1.0,
+            "x-fern-ignore": true
+          },
+          "use_phonetic_names": {
+            "type": "boolean",
+            "title": "Use Phonetic Names",
+            "description": "If true, proper names in the prompt will be phonetically spelled in the lyrics for better pronunciation by the music model. The original names will be restored in word timestamps.",
+            "default": false,
+            "x-fern-ignore": true
+          },
+          "store_for_inpainting": {
+            "type": "boolean",
+            "title": "Store For Inpainting",
+            "description": "Whether to store the generated song for inpainting.",
+            "default": false
+          },
+          "with_timestamps": {
+            "type": "boolean",
+            "title": "With Timestamps",
+            "description": "Whether to return the timestamps of the words in the generated song.",
+            "default": false
+          },
+          "with_waveform_visual": {
+            "type": "boolean",
+            "title": "With Waveform Visual",
+            "description": "Whether to return the visual waveform of the generated song.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "title": "Body_Stream_composed_music_with_a_detailed_response_v1_music_detailed_stream_post"
+      },
+      "Body_Upload_music_v1_music_upload_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "title": "File",
+            "description": "The audio file to upload.",
+            "format": "binary"
+          },
+          "extract_composition_plan": {
+            "anyOf": [
+              {
+                "type": "boolean"
+              },
+              {
+                "$ref": "#/components/schemas/MusicModelID"
+              }
+            ],
+            "title": "Extract Composition Plan",
+            "description": "Whether to generate and return the composition plan for the uploaded song. Pass a model id (`music_v1`, `music_v2` or `music_v2_5`) to control which composition plan format is returned. Passing `true`/`false` is deprecated; `true` defaults to the `music_v1` plan format. Enabling this will increase the latency.",
+            "default": false
+          },
+          "with_timestamps": {
+            "type": "boolean",
+            "title": "With Timestamps",
+            "description": "Whether to transcribe the uploaded song and return word-level timestamps. If True, the response will include words_timestamps but will increase the latency.",
+            "default": false
+          },
+          "with_waveform_visual": {
+            "type": "boolean",
+            "title": "With Waveform Visual",
+            "description": "Whether to return the visual waveform of the uploaded song.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_Upload_music_v1_music_upload_post"
+      },
+      "Body_Video_to_Music_v1_music_video_to_music_post": {
+        "properties": {
+          "videos": {
+            "items": {
+              "type": "string",
+              "format": "binary"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Videos",
+            "description": "\n            One or more video files sent via FormData array (multipart/form-data). They will be combined into one codec in order.\n            A maximum of 10 videos is allowed, where the total size of the combined video is limited to 200MB.\n            In total, the video can be up to 600 seconds long. Note that combining multiple videos may increase the request duration significantly. If possible, combine the videos beforehand.\n            "
+          },
+          "description": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 4100,
+                "minLength": 1
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Description",
+            "description": "Optional text description of the music you want. A maximum of 4100 characters is allowed."
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 0,
+            "title": "Tags",
+            "description": "Optional list of style tags (e.g. ['upbeat', 'cinematic']). A maximum of 10 tags is allowed.",
+            "default": []
+          },
+          "model_id": {
+            "$ref": "#/components/schemas/MusicModelID",
+            "description": "The model to use for the generation.",
+            "default": "music_v1"
+          },
+          "add_sfx": {
+            "type": "boolean",
+            "title": "Add Sfx",
+            "description": "When true, incorporate SFX cues from the video.",
+            "default": false
+          },
+          "separate_tracks": {
+            "type": "boolean",
+            "title": "Separate Tracks",
+            "description": "When true, return a ZIP with separate music and SFX audio tracks instead of a single mixed file. Use this for more flexibility to layer the tracks.",
+            "default": false
+          },
+          "use_audio_as_reference": {
+            "type": "boolean",
+            "title": "Use Audio As Reference",
+            "description": "When true, analyze the video's audio track and use its genres, BPM, instrumentation, mood, and arc as reference characteristics for music generation.",
+            "default": false
+          },
+          "sign_with_c2pa": {
+            "type": "boolean",
+            "title": "Sign With C2Pa",
+            "description": "Whether to sign the generated song with C2PA. Applicable only for mp3 files.",
+            "default": false
+          }
+        },
+        "type": "object",
+        "required": [
+          "videos"
+        ],
+        "title": "Body_Video_to_Music_v1_music_video_to_music_post"
+      },
+      "CompositionPlan": {
+        "properties": {
+          "chunks": {
+            "items": {
+              "oneOf": [
+                {
+                  "$ref": "#/components/schemas/GenerationChunk-Input"
+                },
+                {
+                  "$ref": "#/components/schemas/AudioRefChunk"
+                }
+              ]
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Chunks",
+            "description": "The chunks that make up the generation."
+          }
+        },
+        "type": "object",
+        "required": [
+          "chunks"
+        ],
+        "title": "CompositionPlan",
+        "description": "Composition plan for the `music_v2` and `music_v2_5` models. Using this field with any other model will result in an error.",
+        "example": {
+          "chunks": [
+            {
+              "duration_ms": 15000,
+              "positive_styles": [
+                "pop",
+                "warm synths",
+                "steady groove",
+                "layered harmonies"
+              ],
+              "text": "[Verse]\nCity lights are fading\nWe keep moving through the night"
+            },
+            {
+              "duration_ms": 15000,
+              "positive_styles": [
+                "uplifting",
+                "bigger drums",
+                "wide vocals"
+              ],
+              "text": "[Chorus]\nHold on to the feeling\n{very loud}Let it rise and come alive"
+            },
+            {
+              "duration_ms": 5000,
+              "positive_styles": [
+                "gentle ending",
+                "soft pads"
+              ],
+              "text": "[Instrumental Outro]"
+            }
+          ]
+        }
+      },
+      "ConditionStrength": {
+        "type": "string",
+        "enum": [
+          "low",
+          "medium",
+          "high",
+          "xhigh"
+        ],
+        "title": "ConditionStrength"
+      },
+      "FinetuneCreatedBy": {
+        "type": "string",
+        "enum": [
+          "self",
+          "workspace",
+          "elevenlabs"
+        ],
+        "title": "FinetuneCreatedBy"
+      },
+      "FinetuneVisibility": {
+        "type": "string",
+        "enum": [
+          "private",
+          "workspace",
+          "public"
+        ],
+        "title": "FinetuneVisibility"
+      },
+      "GenerationChunk-Input": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "maxLength": 6132,
+            "title": "Text",
+            "description": "The text config to be generated for this chunk. Can contain an optional section name in square brackets at the beginning, e.g. [Verse 1], lyrics lines, and inline directions in curly braces, e.g. {scratching}. Section names must be between 1 and 100 characters. At most 30 lines are allowed, each at most 200 characters."
+          },
+          "duration_ms": {
+            "type": "integer",
+            "maximum": 120000.0,
+            "minimum": 3000.0,
+            "title": "Duration Ms",
+            "description": "The duration of the chunk in milliseconds. Must be between 3000ms and 120000ms."
+          },
+          "positive_styles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Positive Styles",
+            "description": "The styles and musical directions that should be present in this chunk. Use English language for best results. The styles for the first chunk are the most important as they set the overall tone and genre. Styles for subsequent chunks can be used to add nuance, progression, emphasis, or change the direction of the song. Aim to have at least 6-7 styles in early chunks until the direction is established. Generic styles like 'great production quality' are good default styles to append to the list."
+          },
+          "negative_styles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Negative Styles",
+            "description": "The styles and musical directions that should not be present in this chunk. Use English language for best results. Leaving empty is a good default, only use this field if you want to explicitly avoid a particular style or direction."
+          },
+          "context_adherence": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high"
+            ],
+            "title": "Context Adherence",
+            "description": "How much the model adheres to the context of its surrounding chunks. Low adherence means the model can deviate from the context and be more creative. High adherence means the model will be more consistent with the context.",
+            "default": "high"
+          },
+          "conditioning_ref": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/AudioRefChunk"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The audio reference to condition the generation on. The first chunk is the most important as it will influence the generation of all subsequent chunks. Thus, if you want to apply conditioning to the entire song, start conditioning from the first chunk."
+          },
+          "condition_strength": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ConditionStrength"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "How strongly the model adheres to the conditioning reference. Low strength means the model will be more creative and deviate from the reference. High strength means the model will be more consistent with the reference."
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "duration_ms",
+          "positive_styles"
+        ],
+        "title": "GenerationChunk"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "MusicFinetuneFailureReason": {
+        "type": "string",
+        "enum": [
+          "audio_processing_failed",
+          "copyright_violation",
+          "training_failed"
+        ],
+        "title": "MusicFinetuneFailureReason"
+      },
+      "MusicFinetunePageResponseModel": {
+        "properties": {
+          "finetunes": {
+            "items": {
+              "$ref": "#/components/schemas/MusicFinetuneResponseModel"
+            },
+            "type": "array",
+            "title": "Finetunes",
+            "description": "The finetunes in this page."
+          },
+          "next_cursor": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Cursor",
+            "description": "Cursor to pass as `cursor` to fetch the next page; `null` when there are no more results."
+          },
+          "has_more": {
+            "type": "boolean",
+            "title": "Has More",
+            "description": "Whether more finetunes are available beyond this page."
+          }
+        },
+        "type": "object",
+        "required": [
+          "finetunes",
+          "next_cursor",
+          "has_more"
+        ],
+        "title": "MusicFinetunePageResponseModel"
+      },
+      "MusicFinetuneResponseModel": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id",
+            "description": "Unique identifier of the finetune."
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "description": "Name of the finetune."
+          },
+          "tags": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Tags",
+            "description": "Tags associated with the finetune."
+          },
+          "primary_genre": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Genre",
+            "description": "Primary musical genre of the finetune."
+          },
+          "model_id": {
+            "type": "string",
+            "title": "Model Id",
+            "description": "The base music model the finetune was trained on.",
+            "examples": [
+              "music_v1",
+              "music_v2",
+              "music_v2_5"
+            ]
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At",
+            "description": "When the finetune was created (UTC)."
+          },
+          "visibility": {
+            "$ref": "#/components/schemas/FinetuneVisibility",
+            "description": "Who can access this finetune: `private` (only you), `workspace` (members of your workspace), `public` (ElevenLabs-curated, available to everyone)."
+          },
+          "created_by": {
+            "$ref": "#/components/schemas/FinetuneCreatedBy",
+            "description": "Who created the finetune: `self`, `workspace`, or `elevenlabs`."
+          },
+          "status": {
+            "$ref": "#/components/schemas/MusicFinetuneStatus",
+            "description": "Training lifecycle status: pending, in_progress, completed, failed, and blocked."
+          },
+          "training_progress": {
+            "type": "number",
+            "title": "Training Progress",
+            "description": "Training progress from 0.0 to 1.0."
+          },
+          "failure_reason": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicFinetuneFailureReason"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Reason the finetune failed or was blocked, if applicable."
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "tags",
+          "model_id",
+          "created_at",
+          "visibility",
+          "created_by",
+          "status",
+          "training_progress"
+        ],
+        "title": "MusicFinetuneResponseModel"
+      },
+      "MusicFinetuneStatus": {
+        "type": "string",
+        "enum": [
+          "pending",
+          "in_progress",
+          "completed",
+          "failed",
+          "blocked"
+        ],
+        "title": "MusicFinetuneStatus"
+      },
+      "MusicGenerationMode": {
+        "type": "string",
+        "enum": [
+          "track",
+          "loop",
+          "ambience",
+          "video_to_music"
+        ],
+        "title": "MusicGenerationMode"
+      },
+      "MusicModelID": {
+        "type": "string",
+        "enum": [
+          "music_v1",
+          "music_v2",
+          "music_v2_5"
+        ],
+        "title": "MusicModelID",
+        "x-fern-enum": {
+          "music_v1": {
+            "description": "Deprecated: Deprecated.",
+            "deprecated": true
+          }
+        },
+        "default": "music_v1"
+      },
+      "MusicPrompt": {
+        "properties": {
+          "positive_global_styles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Positive Global Styles",
+            "description": "The styles and musical directions that should be present in the entire song. Use English language for best result."
+          },
+          "negative_global_styles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Negative Global Styles",
+            "description": "The styles and musical directions that should not be present in the entire song. Use English language for best result."
+          },
+          "sections": {
+            "items": {
+              "$ref": "#/components/schemas/SongSection"
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Sections",
+            "description": "The sections of the song."
+          }
+        },
+        "type": "object",
+        "required": [
+          "positive_global_styles",
+          "negative_global_styles",
+          "sections"
+        ],
+        "title": "MusicPrompt",
+        "description": "Composition plan for the `music_v1` model. Using this field with any other model will result in an error.",
+        "example": {
+          "negative_global_styles": [
+            "metal",
+            "hip-hop",
+            "country"
+          ],
+          "positive_global_styles": [
+            "pop",
+            "rock",
+            "jazz"
+          ],
+          "sections": [
+            {
+              "duration_ms": 10000,
+              "lines": [
+                "Verse 1 lyrics"
+              ],
+              "negative_local_styles": [
+                "metal",
+                "hip-hop",
+                "country"
+              ],
+              "positive_local_styles": [
+                "pop",
+                "rock",
+                "jazz"
+              ],
+              "section_name": "Verse 1"
+            }
+          ]
+        }
+      },
+      "MusicUploadResponse": {
+        "properties": {
+          "song_id": {
+            "type": "string",
+            "title": "Song Id",
+            "description": "Unique identifier for the uploaded song"
+          },
+          "composition_plan": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MusicPrompt"
+              },
+              {
+                "$ref": "#/components/schemas/CompositionPlan"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Composition Plan",
+            "description": "The composition plan extracted from the uploaded song. Only present if `extract_composition_plan` was provided in the request body."
+          },
+          "words_timestamps": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/WordTimestamp"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Words Timestamps",
+            "description": "Word-level timestamps transcribed from the uploaded song. Only present if `with_timestamps` was True in the request body"
+          },
+          "waveform_visual": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "integer"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Waveform Visual",
+            "description": "A low-resolution waveform of the uploaded song, for showing a preview of it. Holds 4 values per second of audio, from -1000 to 1000. Stereo is mixed down to a single channel. Only present if `with_waveform_visual` was True in the request body."
+          }
+        },
+        "type": "object",
+        "required": [
+          "song_id"
+        ],
+        "title": "MusicUploadResponse",
+        "description": "Response model for music upload endpoint.",
+        "example": {
+          "song_id": "jR4Xz8kL2mNpQ9wVtY1b"
+        }
+      },
+      "SectionSource": {
+        "properties": {
+          "song_id": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Song Id",
+            "description": "The ID of the song to source the section from. You can find the song ID in the response headers when you generate a song."
+          },
+          "range": {
+            "$ref": "#/components/schemas/TimeRange",
+            "description": "The range to extract from the source song."
+          },
+          "negative_ranges": {
+            "items": {
+              "$ref": "#/components/schemas/TimeRange"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "title": "Negative Ranges",
+            "description": "The ranges to exclude from the 'range'."
+          }
+        },
+        "type": "object",
+        "required": [
+          "song_id",
+          "range"
+        ],
+        "title": "SectionSource"
+      },
+      "SongSection": {
+        "properties": {
+          "section_name": {
+            "type": "string",
+            "maxLength": 100,
+            "minLength": 1,
+            "title": "Section Name",
+            "description": "The name of the section. Must be between 1 and 100 characters."
+          },
+          "positive_local_styles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Positive Local Styles",
+            "description": "The styles and musical directions that should be present in this section. Use English language for best result."
+          },
+          "negative_local_styles": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "maxItems": 50,
+            "title": "Negative Local Styles",
+            "description": "The styles and musical directions that should not be present in this section. Use English language for best result."
+          },
+          "duration_ms": {
+            "type": "integer",
+            "maximum": 120000.0,
+            "minimum": 3000.0,
+            "title": "Duration Ms",
+            "description": "The duration of the section in milliseconds. Must be between 3000ms and 120000ms."
+          },
+          "lines": {
+            "items": {
+              "type": "string",
+              "maxLength": 200
+            },
+            "type": "array",
+            "maxItems": 30,
+            "title": "Lines",
+            "description": "The lyrics of the section. Max 30 lines per section and max 200 characters per line."
+          },
+          "source_from": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/SectionSource"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "Optional source to extract the section from. Used for inpainting."
+          }
+        },
+        "type": "object",
+        "required": [
+          "section_name",
+          "positive_local_styles",
+          "negative_local_styles",
+          "duration_ms",
+          "lines"
+        ],
+        "title": "SongSection"
+      },
+      "TimeRange": {
+        "properties": {
+          "start_ms": {
+            "type": "integer",
+            "title": "Start Ms"
+          },
+          "end_ms": {
+            "type": "integer",
+            "title": "End Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start_ms",
+          "end_ms"
+        ],
+        "title": "TimeRange"
+      },
+      "UpdateMusicFinetuneRequestModel": {
+        "properties": {
+          "name": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 200,
+                "minLength": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name",
+            "description": "Updated name for the finetune."
+          },
+          "tags": {
+            "anyOf": [
+              {
+                "items": {
+                  "type": "string"
+                },
+                "type": "array",
+                "maxItems": 5
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Tags",
+            "description": "Replacement set of tags."
+          },
+          "primary_genre": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Primary Genre",
+            "description": "Updated primary musical genre."
+          },
+          "visibility": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "private",
+                  "workspace"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visibility",
+            "description": "Finetune visibility. Only 'private' and 'workspace' can be set."
+          }
+        },
+        "type": "object",
+        "title": "UpdateMusicFinetuneRequestModel"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "WordTimestamp": {
+        "properties": {
+          "word": {
+            "type": "string",
+            "title": "Word"
+          },
+          "start_ms": {
+            "type": "integer",
+            "title": "Start Ms"
+          },
+          "end_ms": {
+            "type": "integer",
+            "title": "End Ms"
+          }
+        },
+        "type": "object",
+        "required": [
+          "word",
+          "start_ms",
+          "end_ms"
+        ],
+        "title": "WordTimestamp"
+      }
+    }
+  }
+}
