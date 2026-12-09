@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using ElevenLabs.Extensions;
 using System.Collections.Generic;
@@ -26,7 +26,16 @@ namespace ElevenLabs.Voices
             FineTuningStateTypes? fineTuningState = null,
             string collectionId = null,
             bool? includeTotalCount = null,
-            IEnumerable<string> voiceIds = null)
+            IEnumerable<string> voiceIds = null,
+            string gender = null,
+            string age = null,
+            IEnumerable<string> language = null,
+            string accent = null,
+            IEnumerable<string> useCases = null,
+            int? minNoticePeriodDays = null,
+            bool? includeCustomRates = null,
+            bool? includeLiveModerated = null,
+            bool? highQuality = null)
         {
             NextPageToken = nextPageToken;
             PageSize = pageSize;
@@ -39,6 +48,15 @@ namespace ElevenLabs.Voices
             CollectionId = collectionId;
             IncludeTotalCount = includeTotalCount;
             VoiceIds = voiceIds?.ToList();
+            Gender = gender;
+            Age = age;
+            Language = language?.ToList();
+            Accent = accent;
+            UseCases = useCases?.ToList();
+            MinNoticePeriodDays = minNoticePeriodDays;
+            IncludeCustomRates = includeCustomRates;
+            IncludeLiveModerated = includeLiveModerated;
+            HighQuality = highQuality;
         }
 
         /// <summary>
@@ -77,7 +95,7 @@ namespace ElevenLabs.Voices
         public SortDirections? SortDirection { get; init; }
 
         /// <summary>
-        /// Optional. Type of the voice to filter by. One of ‘personal’, ‘community’, ‘default’, ‘workspace’, ‘non-default’. ‘non-default’ is equal to all but ‘default’.
+        /// Optional. Type of the voice to filter by. One of 'personal', 'community', 'default', 'workspace', 'non-default', 'non-community', 'saved'.
         /// </summary>
         [JsonPropertyName("voice_type")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -117,6 +135,69 @@ namespace ElevenLabs.Voices
         [JsonPropertyName("voice_ids")]
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public IReadOnlyList<string> VoiceIds { get; init; }
+
+        /// <summary>
+        /// Optional. Gender used for filtering, based on the voice's 'gender' label.
+        /// </summary>
+        [JsonPropertyName("gender")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Gender { get; init; }
+
+        /// <summary>
+        /// Optional. Age used for filtering, based on the voice's 'age' label.
+        /// </summary>
+        [JsonPropertyName("age")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Age { get; init; }
+
+        /// <summary>
+        /// Optional. Languages used for filtering, based on the voice's 'language' label. Voices matching any of the given languages are returned.
+        /// </summary>
+        [JsonPropertyName("language")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public IReadOnlyList<string> Language { get; init; }
+
+        /// <summary>
+        /// Optional. Accent used for filtering, based on the voice's 'accent' label.
+        /// </summary>
+        [JsonPropertyName("accent")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingDefault)]
+        public string Accent { get; init; }
+
+        /// <summary>
+        /// Optional. Use cases used for filtering, based on the voice's 'use_case' label. Voices matching any of the given use cases are returned.
+        /// </summary>
+        [JsonPropertyName("use_cases")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public IReadOnlyList<string> UseCases { get; init; }
+
+        /// <summary>
+        /// Optional. Filter to voices whose sharing notice period is at least the given number of days.
+        /// </summary>
+        [JsonPropertyName("min_notice_period_days")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public int? MinNoticePeriodDays { get; init; }
+
+        /// <summary>
+        /// Optional. Whether to include voices that have a custom sharing rate. Defaults to including them.
+        /// </summary>
+        [JsonPropertyName("include_custom_rates")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? IncludeCustomRates { get; init; }
+
+        /// <summary>
+        /// Optional. Whether to include voices that have live moderation enabled. Defaults to including them.
+        /// </summary>
+        [JsonPropertyName("include_live_moderated")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? IncludeLiveModerated { get; init; }
+
+        /// <summary>
+        /// Optional. When true, only return studio-quality voices (those whose category is 'high_quality').
+        /// </summary>
+        [JsonPropertyName("high_quality")]
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? HighQuality { get; init; }
 
         public VoiceQuery WithNextPageToken(string nextPageToken) => this with { NextPageToken = nextPageToken };
 

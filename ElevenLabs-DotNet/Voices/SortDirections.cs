@@ -7,14 +7,14 @@ namespace ElevenLabs.Voices
     public enum SortDirections
     {
         /// <summary>
-        /// Sort by the creation time (Unix timestamp). May not be available for older voices.
+        /// Sort in ascending order.
         /// </summary>
-        [EnumMember(Value = "created_at_unix")]
-        CreatedAtUnix,
+        [EnumMember(Value = "asc")]
+        Ascending,
         /// <summary>
-        /// Sort by the name of the voice.
+        /// Sort in descending order.
         /// </summary>
-        [EnumMember(Value = "name")]
-        Name
+        [EnumMember(Value = "desc")]
+        Descending
     }
 }

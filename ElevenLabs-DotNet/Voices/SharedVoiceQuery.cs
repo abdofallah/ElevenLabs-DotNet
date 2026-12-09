@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System.Collections.Generic;
 
@@ -18,6 +18,8 @@ namespace ElevenLabs.Voices
 
         public string Language { get; set; } = null;
 
+        public string Locale { get; set; } = null;
+
         public string SearchTerms { get; set; } = null;
 
         public List<string> UseCases { get; set; } = null;
@@ -25,6 +27,12 @@ namespace ElevenLabs.Voices
         public List<string> Descriptives { get; set; } = null;
 
         public bool? Featured { get; set; } = null;
+
+        public int? MinNoticePeriodDays { get; set; } = null;
+
+        public bool? IncludeCustomRates { get; set; } = null;
+
+        public bool? IncludeLiveModerated { get; set; } = null;
 
         public bool? ReaderAppEnabled { get; set; } = null;
 
@@ -68,6 +76,11 @@ namespace ElevenLabs.Voices
                 parameters.Add("language", Language);
             }
 
+            if (!string.IsNullOrWhiteSpace(Locale))
+            {
+                parameters.Add("locale", Locale);
+            }
+
             if (!string.IsNullOrWhiteSpace(SearchTerms))
             {
                 parameters.Add("search", SearchTerms);
@@ -85,12 +98,27 @@ namespace ElevenLabs.Voices
 
             if (Featured.HasValue)
             {
-                parameters.Add("featured", Featured.Value.ToString().ToLower());
+                parameters.Add("featured", Featured.Value.ToString().ToLowerInvariant());
+            }
+
+            if (MinNoticePeriodDays.HasValue)
+            {
+                parameters.Add("min_notice_period_days", MinNoticePeriodDays.Value.ToString());
+            }
+
+            if (IncludeCustomRates.HasValue)
+            {
+                parameters.Add("include_custom_rates", IncludeCustomRates.Value.ToString().ToLowerInvariant());
+            }
+
+            if (IncludeLiveModerated.HasValue)
+            {
+                parameters.Add("include_live_moderated", IncludeLiveModerated.Value.ToString().ToLowerInvariant());
             }
 
             if (ReaderAppEnabled.HasValue)
             {
-                parameters.Add("reader_app_enabled", ReaderAppEnabled.Value.ToString().ToLower());
+                parameters.Add("reader_app_enabled", ReaderAppEnabled.Value.ToString().ToLowerInvariant());
             }
 
             if (!string.IsNullOrWhiteSpace(OwnerId))

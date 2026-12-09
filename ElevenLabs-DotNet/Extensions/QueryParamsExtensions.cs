@@ -21,13 +21,21 @@ namespace ElevenLabs.Extensions
                     case JsonValueKind.Array:
                     {
                         // Flatten arrays as comma-separated values
-                        var array = string.Join(",", property.Value.EnumerateArray().Select(e => e.GetString()));
+                        var array = string.Join(",", property.Value.EnumerateArray()
+                            .Select(e => e.ValueKind == JsonValueKind.String ? e.GetString() : e.GetRawText())
+                            .Where(s => !string.IsNullOrWhiteSpace(s)));
 
                         if (!string.IsNullOrWhiteSpace(array))
                         {
                             parameters.Add(property.Name, array);
                         }
 
+                        continue;
+                    }
+                    case JsonValueKind.True:
+                    case JsonValueKind.False:
+                    {
+                        parameters.Add(property.Name, property.Value.GetRawText());
                         continue;
                     }
                     case JsonValueKind.Null:

@@ -31,8 +31,16 @@ namespace ElevenLabs.Voices
         public string Category { get; private set; }
 
         [JsonInclude]
+        [JsonPropertyName("fine_tuning")]
+        public FineTuning FineTuning { get; private set; }
+
+        [JsonInclude]
         [JsonPropertyName("labels")]
         public IReadOnlyDictionary<string, string> Labels { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("description")]
+        public string Description { get; private set; }
 
         [JsonInclude]
         [JsonPropertyName("preview_url")]
@@ -43,12 +51,82 @@ namespace ElevenLabs.Voices
         public IReadOnlyList<string> AvailableForTiers { get; private set; }
 
         [JsonInclude]
+        [JsonPropertyName("settings")]
+        public VoiceSettings Settings { get; internal set; }
+
+        [JsonInclude]
+        [JsonPropertyName("sharing")]
+        public VoiceSharing Sharing { get; private set; }
+
+        [JsonInclude]
         [JsonPropertyName("high_quality_base_model_ids")]
         public IReadOnlyList<string> HighQualityBaseModelIds { get; private set; }
 
         [JsonInclude]
-        [JsonPropertyName("settings")]
-        public VoiceSettings Settings { get; internal set; }
+        [JsonPropertyName("verified_languages")]
+        public IReadOnlyList<VerifiedVoiceLanguage> VerifiedLanguages { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("collection_ids")]
+        public IReadOnlyList<string> CollectionIds { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("safety_control")]
+        public string SafetyControl { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("voice_verification")]
+        public VoiceVerification VoiceVerification { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("permission_on_resource")]
+        public string PermissionOnResource { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("is_owner")]
+        public bool? IsOwner { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("is_legacy")]
+        public bool IsLegacy { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("is_mixed")]
+        public bool IsMixed { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("favorited_at_unix")]
+        public int? FavoritedAtUnix { get; private set; }
+
+        [JsonIgnore]
+        public DateTime? FavoritedAt => FavoritedAtUnix.HasValue
+            ? DateTimeOffset.FromUnixTimeSeconds(FavoritedAtUnix.Value).DateTime
+            : null;
+
+        [JsonInclude]
+        [JsonPropertyName("created_at_unix")]
+        public int? CreatedAtUnix { get; private set; }
+
+        [JsonIgnore]
+        public DateTime? CreatedAt => CreatedAtUnix.HasValue
+            ? DateTimeOffset.FromUnixTimeSeconds(CreatedAtUnix.Value).DateTime
+            : null;
+
+        [JsonInclude]
+        [JsonPropertyName("is_bookmarked")]
+        public bool? IsBookmarked { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("recording_quality")]
+        public string RecordingQuality { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("labelling_status")]
+        public string LabellingStatus { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("recording_quality_reason")]
+        public string RecordingQualityReason { get; private set; }
 
         public static implicit operator string(Voice voice) => voice.ToString();
 

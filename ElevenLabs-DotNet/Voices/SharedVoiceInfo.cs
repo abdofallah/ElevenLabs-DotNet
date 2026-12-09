@@ -1,6 +1,7 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
+using System.Collections.Generic;
 using System.Text.Json.Serialization;
 
 namespace ElevenLabs.Voices
@@ -55,6 +56,10 @@ namespace ElevenLabs.Voices
         public string Language { get; private set; }
 
         [JsonInclude]
+        [JsonPropertyName("locale")]
+        public string Locale { get; private set; }
+
+        [JsonInclude]
         [JsonPropertyName("description")]
         public string Description { get; private set; }
 
@@ -80,7 +85,11 @@ namespace ElevenLabs.Voices
 
         [JsonInclude]
         [JsonPropertyName("rate")]
-        public float Rate { get; private set; }
+        public float? Rate { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("fiat_rate")]
+        public float? FiatRate { get; private set; }
 
         [JsonInclude]
         [JsonPropertyName("free_users_allowed")]
@@ -93,6 +102,10 @@ namespace ElevenLabs.Voices
         [JsonInclude]
         [JsonPropertyName("featured")]
         public bool Featured { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("verified_languages")]
+        public IReadOnlyList<VerifiedVoiceLanguage> VerifiedLanguages { get; private set; }
 
         [JsonInclude]
         [JsonPropertyName("notice_period")]
@@ -117,5 +130,13 @@ namespace ElevenLabs.Voices
         [JsonInclude]
         [JsonPropertyName("image_url")]
         public string ImageUrl { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("is_added_by_user")]
+        public bool? IsAddedByUser { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("is_bookmarked")]
+        public bool? IsBookmarked { get; private set; }
     }
 }

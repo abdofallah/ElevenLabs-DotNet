@@ -27,5 +27,33 @@ namespace ElevenLabs.Voices
         [JsonInclude]
         [JsonPropertyName("hash")]
         public string Hash { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("duration_secs")]
+        public float? DurationSecs { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("remove_background_noise")]
+        public bool? RemoveBackgroundNoise { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("has_isolated_audio")]
+        public bool? HasIsolatedAudio { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("has_isolated_audio_preview")]
+        public bool? HasIsolatedAudioPreview { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("speaker_separation")]
+        public SpeakerSeparation SpeakerSeparation { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("trim_start")]
+        public int? TrimStart { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("trim_end")]
+        public int? TrimEnd { get; private set; }
     }
 }

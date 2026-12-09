@@ -33,6 +33,16 @@ namespace ElevenLabs.Voices
         /// Non-default voice (all but 'default').
         /// </summary>
         [EnumMember(Value = "non-default")]
-        NonDefault
+        NonDefault,
+        /// <summary>
+        /// Non-community voice ('personal' and 'workspace' combined, excludes library copies).
+        /// </summary>
+        [EnumMember(Value = "non-community")]
+        NonCommunity,
+        /// <summary>
+        /// Saved voice (non-default, plus default voices added to a collection).
+        /// </summary>
+        [EnumMember(Value = "saved")]
+        Saved
     }
 }
