@@ -8,15 +8,16 @@
     <RootNamespace>ElevenLabs</RootNamespace>
     <Company>RageAgainstThePixel</Company>
     <Authors>Stephen Hodgson</Authors>
-    <Description>A non-official Eleven Labs voice synthesis RESTful client.
-I am not affiliated with Eleven Labs and an account with api access is required.
+    <Description>A non-official ElevenLabs .NET platform SDK suite core client with zero external dependencies.
+Provides audio synthesis, speech-to-text, dubbing, sound generation, audio native, forced alignment, and shared transport extensibility for modular companion packages (ElevenLabs-DotNet.Agents, ElevenLabs-DotNet.Studio, ElevenLabs-DotNet.Music, ElevenLabs-DotNet.Workspace).
+I am not affiliated with ElevenLabs and an account with api access is required.
 All copyrights, trademarks, logos, and assets are the property of their respective owners.
     </Description>
     <Copyright>2024</Copyright>
     <PublishRepositoryUrl>true</PublishRepositoryUrl>
     <RepositoryUrl>https://github.com/RageAgainstThePixel/ElevenLabs-DotNet</RepositoryUrl>
     <PackageProjectUrl>https://github.com/RageAgainstThePixel/ElevenLabs-DotNet</PackageProjectUrl>
-    <PackageTags>ElevenLabs, AI, ML, Voice, TTS</PackageTags>
+    <PackageTags>ElevenLabs, AI, ML, Voice, TTS, STT, Agents, Studio, Music, Workspace, AudioNative, ForcedAlignment</PackageTags>
     <GeneratePackageOnBuild>false</GeneratePackageOnBuild>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageLicenseFile>LICENSE</PackageLicenseFile>
@@ -28,7 +29,10 @@ All copyrights, trademarks, logos, and assets are the property of their respecti
     <Version>4.0.0</Version>
     <PackageReleaseNotes>
 Version 4.0.0
-- Added support for Websocket streaming for Text to Speech
+- Added public extensibility hooks on ElevenLabsClient and ElevenLabsBaseEndPoint (PutAsync, shared HTTP/SSE/WebSocket transport, JSON options)
+- Added AudioNativeEndpoint (/v1/audio-native) and ForcedAlignmentEndpoint (/v1/forced-alignment) in core ElevenLabs-DotNet
+- Shipped modular OpenAPI-generated companion NuGet packages: ElevenLabs-DotNet.Agents, ElevenLabs-DotNet.Studio, ElevenLabs-DotNet.Music, and ElevenLabs-DotNet.Workspace
+- Added support for Websocket streaming for Text to Speech and Speech to Text
 Version 3.7.1
 - Added DisableRetention property
 Version 3.7.0

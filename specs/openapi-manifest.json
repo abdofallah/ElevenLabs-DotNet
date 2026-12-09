@@ -1,0 +1,1652 @@
+{
+  "openapi": "3.1.0",
+  "infoVersion": "1.0",
+  "totalActiveOperations": 561,
+  "totalDeprecatedOperations": 38,
+  "totalSchemas": 2091,
+  "companionPackages": {
+    "Agents": {
+      "packageId": "ElevenLabs-DotNet.Agents",
+      "prefixes": [
+        "/v1/convai"
+      ],
+      "activeOperations": 244,
+      "deprecatedExcluded": 16,
+      "specSha256": "227828d69443915bfe55ce8e9547392d87a943e2e747d095eb97ab1a4f301236",
+      "operations": [
+        {
+          "method": "GET",
+          "path": "/v1/convai/agent-testing",
+          "operationId": "list_chat_response_tests_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agent-testing/bulk-move",
+          "operationId": "agent_testing_bulk_move_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agent-testing/create",
+          "operationId": "create_agent_response_test_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agent-testing/folders",
+          "operationId": "create_agent_test_folder_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agent-testing/folders/{folder_id}",
+          "operationId": "get_agent_test_folder_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/agent-testing/folders/{folder_id}",
+          "operationId": "update_agent_test_folder_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agent-testing/folders/{folder_id}",
+          "operationId": "delete_agent_test_folder_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agent-testing/summaries",
+          "operationId": "get_agent_response_tests_summaries_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agent-testing/{test_id}",
+          "operationId": "get_agent_response_test_route"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/convai/agent-testing/{test_id}",
+          "operationId": "update_agent_response_test_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agent-testing/{test_id}",
+          "operationId": "delete_chat_response_test_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agent/{agent_id}/knowledge-base/size",
+          "operationId": "get_agent_knowledge_base_size"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agent/{agent_id}/llm-usage/calculate",
+          "operationId": "get_agent_llm_expected_cost_calculation"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents",
+          "operationId": "get_agents_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/create",
+          "operationId": "create_agent_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/summaries",
+          "operationId": "get_agent_summaries_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}",
+          "operationId": "get_agent_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/agents/{agent_id}",
+          "operationId": "patch_agent_settings_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agents/{agent_id}",
+          "operationId": "delete_agent_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/avatar",
+          "operationId": "post_agent_avatar_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/branches",
+          "operationId": "get_branches_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/branches",
+          "operationId": "create_branch_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}",
+          "operationId": "get_branch_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}",
+          "operationId": "update_branch_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures",
+          "operationId": "list_procedures_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures",
+          "operationId": "create_procedure_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/compile",
+          "operationId": "compile_procedures_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}",
+          "operationId": "get_procedure_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}",
+          "operationId": "remove_procedure_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/draft",
+          "operationId": "get_procedure_draft_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/draft",
+          "operationId": "update_procedure_draft_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/draft",
+          "operationId": "delete_procedure_draft_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/procedures/{procedure_id}/visibility",
+          "operationId": "update_procedure_visibility_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/rebase",
+          "operationId": "rebase_branch_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/branches/{branch_id}/rebase-preview",
+          "operationId": "rebase_preview_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/branches/{source_branch_id}/merge",
+          "operationId": "merge_branch_into_target"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/branches/{source_branch_id}/merge-preview",
+          "operationId": "merge_preview_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/deployments",
+          "operationId": "list_agent_deployments_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/deployments",
+          "operationId": "create_agent_deployment_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/drafts",
+          "operationId": "create_agent_draft_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agents/{agent_id}/drafts",
+          "operationId": "delete_agent_draft_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/duplicate",
+          "operationId": "duplicate_agent_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/hold-audio",
+          "operationId": "post_agent_hold_audio_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agents/{agent_id}/hold-audio",
+          "operationId": "delete_agent_hold_audio_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/issues",
+          "operationId": "list_agent_issues_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/issues",
+          "operationId": "create_manual_agent_issue_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/issues/assignable-users",
+          "operationId": "get_agent_issue_assignable_users_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/knowledge-base/rag-query",
+          "operationId": "query_agent_knowledge_base_rag_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/link",
+          "operationId": "get_agent_link_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/merge-proposals",
+          "operationId": "list_merge_proposals_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/merge-proposals",
+          "operationId": "create_merge_proposal_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}",
+          "operationId": "get_merge_proposal_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}",
+          "operationId": "update_merge_proposal_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}/comments",
+          "operationId": "add_merge_proposal_comment_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}/merge",
+          "operationId": "accept_merge_proposal_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/merge-proposals/{merge_proposal_id}/reviews",
+          "operationId": "submit_merge_proposal_review_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/run-tests",
+          "operationId": "run_agent_test_suite_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/subagent-dependents",
+          "operationId": "get_agent_subagent_dependents_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/topics",
+          "operationId": "get_agent_topics_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agents/{agent_id}/user-memory/entities/{entity_id}",
+          "operationId": "delete_user_memory_entity_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/user-memory/erase",
+          "operationId": "erase_user_memory_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/agents/{agent_id}/user-memory/export",
+          "operationId": "export_user_memory_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/agents/{agent_id}/user-memory/facts/{fact_id}",
+          "operationId": "delete_user_memory_fact_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/versions/{version_id}",
+          "operationId": "get_version_metadata_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/agents/{agent_id}/widget",
+          "operationId": "get_agent_widget_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/analysis-items",
+          "operationId": "list_analysis_items_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/analysis-items",
+          "operationId": "create_analysis_item_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/analysis-items/{analysis_item_id}",
+          "operationId": "get_analysis_item_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/analysis-items/{analysis_item_id}",
+          "operationId": "update_analysis_item_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/analysis-items/{analysis_item_id}",
+          "operationId": "delete_analysis_item_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/analysis-items/{analysis_item_id}/attachments",
+          "operationId": "update_analysis_item_attachments_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/analysis-items/{analysis_item_id}/copy",
+          "operationId": "copy_analysis_item_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/analysis-items/{analysis_item_id}/dependent-agents",
+          "operationId": "get_analysis_item_dependent_agents_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/analysis-items/{analysis_item_id}/versions",
+          "operationId": "list_analysis_item_versions_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/analytics/live-count",
+          "operationId": "get_live_count"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/batch-calling/submit",
+          "operationId": "create_batch_call"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/batch-calling/workspace",
+          "operationId": "get_workspace_batch_calls"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/batch-calling/{batch_id}",
+          "operationId": "get_batch_call"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/batch-calling/{batch_id}",
+          "operationId": "delete_batch_call"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/batch-calling/{batch_id}/cancel",
+          "operationId": "cancel_batch_call"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/batch-calling/{batch_id}/export",
+          "operationId": "export_batch_call"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/batch-calling/{batch_id}/retry",
+          "operationId": "retry_batch_call"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversation/get-signed-url",
+          "operationId": "get_conversation_signed_link"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversation/token",
+          "operationId": "get_livekit_token"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations",
+          "operationId": "get_conversation_histories_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations",
+          "operationId": "create_agent_conversation_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/messages/smart-search",
+          "operationId": "smart_search_conversation_messages_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/messages/text-search",
+          "operationId": "text_search_conversation_messages_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/resolve",
+          "operationId": "resolve_conversation_reference_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/{conversation_id}",
+          "operationId": "get_conversation_history_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/conversations/{conversation_id}",
+          "operationId": "delete_conversation_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations/{conversation_id}/analysis/evaluations/run",
+          "operationId": "run_conversation_evaluations"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations/{conversation_id}/analysis/run",
+          "operationId": "run_conversation_analysis"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/{conversation_id}/audio",
+          "operationId": "get_conversation_audio_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations/{conversation_id}/feedback",
+          "operationId": "post_conversation_feedback_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations/{conversation_id}/files",
+          "operationId": "upload_file_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/{conversation_id}/files/{file_id}",
+          "operationId": "get_conversation_file_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/conversations/{conversation_id}/files/{file_id}",
+          "operationId": "cancel_file_upload_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations/{conversation_id}/messages",
+          "operationId": "send_conversation_message_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations/{conversation_id}/messages/stream",
+          "operationId": "send_conversation_message_stream_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/{conversation_id}/sip-messages",
+          "operationId": "get_conversation_sip_messages"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations/{conversation_id}/stop",
+          "operationId": "stop_conversation_turn_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/{conversation_id}/summary",
+          "operationId": "get_conversation_summary_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/conversations/{conversation_id}/tags",
+          "operationId": "assign_conversation_tags_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/conversations/{conversation_id}/tags/{tag_id}",
+          "operationId": "unassign_conversation_tag_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/{conversation_id}/turns/{turn_id}",
+          "operationId": "get_conversation_turn_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/conversations/{conversation_id}/turns/{turn_id}/events",
+          "operationId": "stream_conversation_turn_events_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/environment-variables",
+          "operationId": "list_environment_variables"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/environment-variables",
+          "operationId": "create_environment_variable"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/environment-variables/{env_var_id}",
+          "operationId": "get_environment_variable"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/environment-variables/{env_var_id}",
+          "operationId": "update_environment_variable"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/environment-variables/{env_var_id}",
+          "operationId": "delete_environment_variable"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/environments",
+          "operationId": "list_environments"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/environments",
+          "operationId": "create_environment"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/environments/{environment}",
+          "operationId": "delete_environment"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/exotel/outbound-call",
+          "operationId": "handle_exotel_outbound_call"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/issues",
+          "operationId": "list_workspace_agent_issues_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/issues",
+          "operationId": "create_agent_issue_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/issues/{issue_id}",
+          "operationId": "get_agent_issue_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/issues/{issue_id}",
+          "operationId": "update_agent_issue_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/issues/{issue_id}",
+          "operationId": "delete_agent_issue_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/issues/{issue_id}/comments",
+          "operationId": "add_agent_issue_comment_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/issues/{issue_id}/merge",
+          "operationId": "merge_agent_issues_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/issues/{issue_id}/turn-comments",
+          "operationId": "add_agent_issue_turn_comment_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base",
+          "operationId": "get_knowledge_base_list_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/bulk-delete",
+          "operationId": "post_knowledge_base_bulk_delete_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/bulk-move",
+          "operationId": "post_knowledge_base_bulk_move_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/crawl",
+          "operationId": "list_crawl_jobs_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/crawl",
+          "operationId": "create_crawl_job_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/crawl/{crawl_job_id}",
+          "operationId": "get_crawl_job_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/crawl/{crawl_job_id}/cancel",
+          "operationId": "cancel_crawl_job_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/dependent-agents",
+          "operationId": "get_knowledge_base_bulk_dependent_agents_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/file",
+          "operationId": "create_file_document_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/folder",
+          "operationId": "create_folder_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/rag-index",
+          "operationId": "get_rag_index_overview"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/rag-index",
+          "operationId": "get_or_create_rag_indexes"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/search",
+          "operationId": "search_knowledge_base_content_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/summaries",
+          "operationId": "get_agent_knowledge_base_summaries_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/text",
+          "operationId": "create_text_document_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/url",
+          "operationId": "create_url_document_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/{document_id}/move",
+          "operationId": "post_knowledge_base_move_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/{documentation_id}",
+          "operationId": "get_documentation_from_knowledge_base"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/knowledge-base/{documentation_id}",
+          "operationId": "update_document_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/knowledge-base/{documentation_id}",
+          "operationId": "delete_knowledge_base_document"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/chunk/{chunk_id}",
+          "operationId": "get_documentation_chunk_from_knowledge_base"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/chunking-override",
+          "operationId": "get_chunking_override_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/chunking-override",
+          "operationId": "update_chunking_override_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/chunks",
+          "operationId": "get_documentation_chunks_from_knowledge_base"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/content",
+          "operationId": "get_knowledge_base_content"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/dependent-agents",
+          "operationId": "get_knowledge_base_dependent_agents"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/rag-index",
+          "operationId": "get_rag_indexes"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/rag-index",
+          "operationId": "rag_index_status"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/rag-index/{rag_index_id}",
+          "operationId": "delete_rag_index"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/refresh",
+          "operationId": "refresh_url_document_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/source-file-url",
+          "operationId": "get_knowledge_base_source_file_url"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/knowledge-base/{documentation_id}/update-file",
+          "operationId": "update_file_document_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/llm-usage/calculate",
+          "operationId": "get_public_llm_expected_cost_calculation"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/llm/list",
+          "operationId": "list_available_llms"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/mcp-servers",
+          "operationId": "list_mcp_servers_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/mcp-servers",
+          "operationId": "create_mcp_server_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}",
+          "operationId": "get_mcp_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}",
+          "operationId": "update_mcp_server_config_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}",
+          "operationId": "delete_mcp_server_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}/tool-approvals",
+          "operationId": "add_mcp_server_tool_approval_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}/tool-approvals/{tool_name}",
+          "operationId": "remove_mcp_server_tool_approval_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}/tool-configs",
+          "operationId": "add_mcp_tool_config_override_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}/tool-configs/{tool_name}",
+          "operationId": "get_mcp_tool_config_override_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}/tool-configs/{tool_name}",
+          "operationId": "update_mcp_tool_config_override_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}/tool-configs/{tool_name}",
+          "operationId": "remove_mcp_tool_config_override_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/mcp-servers/{mcp_server_id}/tools",
+          "operationId": "list_mcp_server_tools_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/attention",
+          "operationId": "list_attention"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/attention/{attention_id}/resolve",
+          "operationId": "resolve_attention"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/attention/{attention_id}/retry",
+          "operationId": "retry_attention"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/campaigns",
+          "operationId": "list_campaigns"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/campaigns/pause-all",
+          "operationId": "pause_all_campaigns"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/campaigns/stop-all",
+          "operationId": "stop_all_campaigns"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/campaigns/submit",
+          "operationId": "submit_campaign"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}",
+          "operationId": "get_campaign"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/calls",
+          "operationId": "list_campaign_calls"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/export",
+          "operationId": "export_campaign"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/follow-up-requests",
+          "operationId": "get_campaign_follow_up_requests"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads",
+          "operationId": "list_campaign_leads"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads",
+          "operationId": "add_campaign_leads"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}",
+          "operationId": "get_campaign_lead"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/leads/{lead_id}",
+          "operationId": "suppress_lead"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/pause",
+          "operationId": "pause_campaign"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/progress",
+          "operationId": "get_campaign_progress"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/resume",
+          "operationId": "resume_campaign"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/outbound-campaigns/campaigns/{campaign_id}/stop",
+          "operationId": "stop_campaign"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/outbound-campaigns/config",
+          "operationId": "get_workspace_config"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/convai/outbound-campaigns/config",
+          "operationId": "replace_workspace_config"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/phone-numbers",
+          "operationId": "list_phone_numbers_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/phone-numbers",
+          "operationId": "create_phone_number_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/phone-numbers/{phone_number_id}",
+          "operationId": "get_phone_number_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/phone-numbers/{phone_number_id}",
+          "operationId": "update_phone_number_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/phone-numbers/{phone_number_id}",
+          "operationId": "delete_phone_number_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/phone-numbers/{phone_number_id}/sip-messages",
+          "operationId": "list_sip_messages"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/realtime/client_secrets",
+          "operationId": "create_realtime_session"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/realtime/conversation-groups",
+          "operationId": "list_conversation_groups_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/realtime/conversation-groups",
+          "operationId": "create_conversation_group_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/realtime/conversation-groups/{conversation_group_id}",
+          "operationId": "get_conversation_group_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/realtime/conversation-groups/{conversation_group_id}",
+          "operationId": "update_conversation_group_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/realtime/conversation-groups/{conversation_group_id}",
+          "operationId": "delete_conversation_group_route"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/convai/realtime/conversations/{conversation_id}/conversation-group",
+          "operationId": "set_conversation_group_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/realtime/conversations/{conversation_id}/conversation-group",
+          "operationId": "clear_conversation_group_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/secrets",
+          "operationId": "get_secrets_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/secrets",
+          "operationId": "create_secret_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/secrets/{secret_id}",
+          "operationId": "get_secret_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/secrets/{secret_id}",
+          "operationId": "update_secret_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/secrets/{secret_id}",
+          "operationId": "delete_secret_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/secrets/{secret_id}/dependencies/{resource_type}",
+          "operationId": "get_secret_dependencies_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/settings",
+          "operationId": "get_settings_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/settings",
+          "operationId": "update_settings_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/settings/dashboard",
+          "operationId": "get_dashboard_settings_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/settings/dashboard",
+          "operationId": "update_dashboard_settings_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/sip-trunk/outbound-call",
+          "operationId": "handle_sip_trunk_outbound_call"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/tags",
+          "operationId": "list_conversation_tags_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/tags",
+          "operationId": "create_conversation_tag_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/tags/{tag_id}",
+          "operationId": "get_conversation_tag_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/tags/{tag_id}",
+          "operationId": "update_conversation_tag_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/tags/{tag_id}",
+          "operationId": "delete_conversation_tag_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/test-invocations",
+          "operationId": "list_test_invocations_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/test-invocations/{test_invocation_id}",
+          "operationId": "get_test_invocation_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/test-invocations/{test_invocation_id}",
+          "operationId": "update_test_invocation_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/test-invocations/{test_invocation_id}/cancel",
+          "operationId": "cancel_test_invocation_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/test-invocations/{test_invocation_id}/resubmit",
+          "operationId": "resubmit_tests_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/tools",
+          "operationId": "get_tools_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/tools",
+          "operationId": "add_tool_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/tools/{tool_id}",
+          "operationId": "get_tool_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/tools/{tool_id}",
+          "operationId": "update_tool_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/tools/{tool_id}",
+          "operationId": "delete_tool_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/tools/{tool_id}/dependent-agents",
+          "operationId": "get_tool_dependent_agents_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/tools/{tool_id}/executions",
+          "operationId": "get_tool_executions_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/twilio/outbound-call",
+          "operationId": "handle_twilio_outbound_call"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/twilio/register-call",
+          "operationId": "register_twilio_call"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/users",
+          "operationId": "get_conversation_users_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/users/find-by-identity",
+          "operationId": "find_agents_user_by_identity_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/v2/phone-numbers",
+          "operationId": "list_phone_numbers_page_route"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/whatsapp-accounts",
+          "operationId": "list_whatsapp_accounts"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/convai/whatsapp-accounts/{phone_number_id}",
+          "operationId": "get_whatsapp_account"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/convai/whatsapp-accounts/{phone_number_id}",
+          "operationId": "update_whatsapp_account"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/convai/whatsapp-accounts/{phone_number_id}",
+          "operationId": "delete_whatsapp_account"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/whatsapp/outbound-call",
+          "operationId": "whatsapp_outbound_call"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/convai/whatsapp/outbound-message",
+          "operationId": "whatsapp_outbound_message"
+        }
+      ]
+    },
+    "Studio": {
+      "packageId": "ElevenLabs-DotNet.Studio",
+      "prefixes": [
+        "/v1/studio"
+      ],
+      "activeOperations": 23,
+      "deprecatedExcluded": 0,
+      "specSha256": "40b933faff58d6e87c7b34020e80ee8101433752c262ba7ca090f6bff044df53",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/v1/studio/podcasts",
+          "operationId": "create_podcast"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects",
+          "operationId": "get_projects"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects",
+          "operationId": "add_project"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects/{project_id}",
+          "operationId": "get_project_by_id"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}",
+          "operationId": "edit_project"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/studio/projects/{project_id}",
+          "operationId": "delete_project"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects/{project_id}/chapters",
+          "operationId": "get_chapters"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/chapters",
+          "operationId": "add_chapter"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects/{project_id}/chapters/{chapter_id}",
+          "operationId": "get_chapter_by_id_endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/chapters/{chapter_id}",
+          "operationId": "edit_chapter"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/studio/projects/{project_id}/chapters/{chapter_id}",
+          "operationId": "delete_chapter_endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/chapters/{chapter_id}/convert",
+          "operationId": "convert_chapter_endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots",
+          "operationId": "get_chapter_snapshots"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots/{chapter_snapshot_id}",
+          "operationId": "get_chapter_snapshot_endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/chapters/{chapter_id}/snapshots/{chapter_snapshot_id}/stream",
+          "operationId": "stream_chapter_snapshot_audio"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/content",
+          "operationId": "edit_project_content"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/convert",
+          "operationId": "convert_project_endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects/{project_id}/muted-tracks",
+          "operationId": "get_project_muted_tracks_endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/pronunciation-dictionaries",
+          "operationId": "update_pronunciation_dictionaries"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects/{project_id}/snapshots",
+          "operationId": "get_project_snapshots"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/studio/projects/{project_id}/snapshots/{project_snapshot_id}",
+          "operationId": "get_project_snapshot_endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/snapshots/{project_snapshot_id}/archive",
+          "operationId": "stream_project_snapshot_archive_endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/studio/projects/{project_id}/snapshots/{project_snapshot_id}/stream",
+          "operationId": "stream_project_snapshot_audio_endpoint"
+        }
+      ]
+    },
+    "Music": {
+      "packageId": "ElevenLabs-DotNet.Music",
+      "prefixes": [
+        "/v1/music"
+      ],
+      "activeOperations": 13,
+      "deprecatedExcluded": 0,
+      "specSha256": "4cd8f16adabdcdc4ea6a2477e5398d08965adcc148d6c01bc2716aec70ffa859",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/v1/music",
+          "operationId": "generate"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/music/detailed",
+          "operationId": "compose_detailed"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/music/detailed/stream",
+          "operationId": "compose_detailed_stream"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/music/finetunes",
+          "operationId": "get_finetunes"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/music/finetunes",
+          "operationId": "create_finetune"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/music/finetunes/{finetune_id}",
+          "operationId": "get_finetune"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/music/finetunes/{finetune_id}",
+          "operationId": "update_finetune"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/music/finetunes/{finetune_id}",
+          "operationId": "delete_finetune"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/music/plan",
+          "operationId": "compose_plan"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/music/stem-separation",
+          "operationId": "separate_song_stems"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/music/stream",
+          "operationId": "stream_compose"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/music/upload",
+          "operationId": "upload_song"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/music/video-to-music",
+          "operationId": "video_to_music"
+        }
+      ]
+    },
+    "Workspace": {
+      "packageId": "ElevenLabs-DotNet.Workspace",
+      "prefixes": [
+        "/v1/workspace",
+        "/v1/workspaces"
+      ],
+      "activeOperations": 31,
+      "deprecatedExcluded": 0,
+      "specSha256": "9609479e2f2a1cf67d3d7b157c350f2b72d539293803457c0cc7ce0338df7544",
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/v1/workspace/analytics/query/usage-by-product-over-time",
+          "operationId": "usage_by_product_over_time"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/analytics/requests",
+          "operationId": "requests_list"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/analytics/usage",
+          "operationId": "workspace_usage"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/workspace/audit-logs",
+          "operationId": "get_workspace_audit_logs"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/workspace/auth-connections",
+          "operationId": "list_auth_connections"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/auth-connections",
+          "operationId": "create_auth_connection"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/workspace/auth-connections/{auth_connection_id}",
+          "operationId": "update_auth_connection"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/workspace/auth-connections/{auth_connection_id}",
+          "operationId": "delete_auth_connection"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/workspace/groups",
+          "operationId": "get_groups_endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/workspace/groups/search",
+          "operationId": "search_groups"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/groups/{group_id}/members",
+          "operationId": "add_member"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/groups/{group_id}/members/remove",
+          "operationId": "remove_member"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/workspace/groups/{group_id}/usage-limit",
+          "operationId": "update_workspace_group_usage_limit"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/workspace/invites",
+          "operationId": "delete_invite"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/invites/add",
+          "operationId": "invite_user"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/invites/add-bulk",
+          "operationId": "invite_users_bulk"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/workspace/members",
+          "operationId": "get_workspace_members"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/members",
+          "operationId": "update_workspace_member"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/workspace/members/{user_id}/usage-limit",
+          "operationId": "get_workspace_member_usage_limit"
+        },
+        {
+          "method": "PUT",
+          "path": "/v1/workspace/members/{user_id}/usage-limit",
+          "operationId": "update_workspace_member_usage_limit"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/workspace/resources/{resource_id}",
+          "operationId": "get_resource_metadata"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/resources/{resource_id}/share",
+          "operationId": "share_resource_endpoint"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/resources/{resource_id}/unshare",
+          "operationId": "unshare_resource_endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/workspace/webhooks",
+          "operationId": "get_workspace_webhooks_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/webhooks",
+          "operationId": "create_workspace_webhook_route"
+        },
+        {
+          "method": "PATCH",
+          "path": "/v1/workspace/webhooks/{webhook_id}",
+          "operationId": "edit_workspace_webhook_route"
+        },
+        {
+          "method": "DELETE",
+          "path": "/v1/workspace/webhooks/{webhook_id}",
+          "operationId": "delete_workspace_webhook_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/webhooks/{webhook_id}/deliveries/{delivery_id}/redeliver",
+          "operationId": "redeliver_webhook_delivery_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspace/webhooks/{webhook_id}/test",
+          "operationId": "send_test_webhook_event_route"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspaces/api-keys/disable",
+          "operationId": "disable"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/workspaces/api-keys/third-party-disabling",
+          "operationId": "set_third_party_disabling_policy"
+        }
+      ]
+    }
+  },
+  "coreMediaEndpoints": {
+    "AudioNative": {
+      "prefixes": [
+        "/v1/audio-native"
+      ],
+      "activeOperations": 4,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/v1/audio-native",
+          "operationId": "create_audio_native_project"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/audio-native/content",
+          "operationId": "audio_native_update_content_from_url"
+        },
+        {
+          "method": "POST",
+          "path": "/v1/audio-native/{project_id}/content",
+          "operationId": "audio_native_project_update_content_endpoint"
+        },
+        {
+          "method": "GET",
+          "path": "/v1/audio-native/{project_id}/settings",
+          "operationId": "get_audio_native_project_settings_endpoint"
+        }
+      ]
+    },
+    "ForcedAlignment": {
+      "prefixes": [
+        "/v1/forced-alignment"
+      ],
+      "activeOperations": 1,
+      "operations": [
+        {
+          "method": "POST",
+          "path": "/v1/forced-alignment",
+          "operationId": "forced_alignment"
+        }
+      ]
+    }
+  }
+}

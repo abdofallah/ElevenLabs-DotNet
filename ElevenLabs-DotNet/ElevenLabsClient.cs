@@ -1,7 +1,9 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
+using ElevenLabs.AudioNative;
 using ElevenLabs.Dubbing;
 using ElevenLabs.Extensions;
+using ElevenLabs.ForcedAlignment;
 using ElevenLabs.History;
 using ElevenLabs.Models;
 using ElevenLabs.SoundGeneration;
@@ -11,6 +13,7 @@ using ElevenLabs.User;
 using ElevenLabs.VoiceGeneration;
 using ElevenLabs.Voices;
 using System;
+using System.Collections.Generic;
 using System.Net.Http;
 using System.Security.Authentication;
 using System.Text.Json;
@@ -60,6 +63,8 @@ namespace ElevenLabs
             VoiceGenerationEndpoint = new VoiceGenerationEndpoint(this);
             SoundGenerationEndpoint = new SoundGenerationEndpoint(this);
             DubbingEndpoint = new DubbingEndpoint(this);
+            AudioNativeEndpoint = new AudioNativeEndpoint(this);
+            ForcedAlignmentEndpoint = new ForcedAlignmentEndpoint(this);
         }
 
         ~ElevenLabsClient() => Dispose(false);
@@ -94,12 +99,12 @@ namespace ElevenLabs
         /// <summary>
         /// <see cref="HttpClient"/> to use when making calls to the API.
         /// </summary>
-        internal HttpClient Client { get; }
+        public HttpClient Client { get; }
 
         /// <summary>
         /// The <see cref="JsonSerializationOptions"/> to use when making calls to the API.
         /// </summary>
-        internal static JsonSerializerOptions JsonSerializationOptions { get; } = new()
+        public static JsonSerializerOptions JsonSerializationOptions { get; } = new()
         {
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
             ReferenceHandler = ReferenceHandler.IgnoreCycles,
@@ -114,7 +119,19 @@ namespace ElevenLabs
         /// </summary>
         public ElevenLabsAuthentication ElevenLabsAuthentication { get; }
 
-        internal ElevenLabsClientSettings Settings { get; }
+        /// <summary>
+        /// The <see cref="ElevenLabsClientSettings"/> configured for this client.
+        /// </summary>
+        public ElevenLabsClientSettings Settings { get; }
+
+        /// <summary>
+        /// Returns the default HTTP headers used for authenticated WebSocket connections.
+        /// </summary>
+        public IReadOnlyDictionary<string, string> GetDefaultWebSocketHeaders() => new Dictionary<string, string>
+        {
+            { "User-Agent", "ElevenLabs-DotNet" },
+            { "xi-api-key", ElevenLabsAuthentication.ApiKey }
+        };
 
         /// <summary>
         /// Enables or disables debugging for all endpoints.
@@ -144,6 +161,10 @@ namespace ElevenLabs
         public SoundGenerationEndpoint SoundGenerationEndpoint { get; }
 
         public DubbingEndpoint DubbingEndpoint { get; }
+
+        public AudioNativeEndpoint AudioNativeEndpoint { get; }
+
+        public ForcedAlignmentEndpoint ForcedAlignmentEndpoint { get; }
 
         #endregion Endpoints
 

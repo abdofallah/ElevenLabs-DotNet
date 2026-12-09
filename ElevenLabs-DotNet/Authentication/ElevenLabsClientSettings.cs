@@ -58,14 +58,14 @@ namespace ElevenLabs
 
         public string Domain { get; }
 
-        internal string BaseRequestUrlFormat { get; }
+        public string BaseRequestUrlFormat { get; }
 
-        internal string BaseWebSocketUrlFormat { get; }
+        public string BaseWebSocketUrlFormat { get; }
 
         // ReSharper disable once CollectionNeverUpdated.Local reserved for future use.
         private readonly Dictionary<string, string> defaultQueryParameters = new();
 
-        internal IReadOnlyDictionary<string, string> DefaultQueryParameters => defaultQueryParameters;
+        public IReadOnlyDictionary<string, string> DefaultQueryParameters => defaultQueryParameters;
 
         public static ElevenLabsClientSettings Default { get; } = new();
     }
