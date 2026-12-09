@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
 using System.Collections.Generic;
@@ -6,6 +6,7 @@ using System.Text.Json.Serialization;
 
 namespace ElevenLabs.Dubbing
 {
+    [Obsolete("Use DubbingProjectResponse with DubbingProjectsEndpoint instead.")]
     public sealed class DubbingProjectMetadata
     {
         [JsonInclude]
