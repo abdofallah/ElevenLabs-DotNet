@@ -1,6 +1,8 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
+using System.Collections.Generic;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace ElevenLabs.History
@@ -12,12 +14,24 @@ namespace ElevenLabs.History
         public string Id { get; private set; }
 
         [JsonInclude]
+        [JsonPropertyName("request_id")]
+        public string RequestId { get; private set; }
+
+        [JsonInclude]
         [JsonPropertyName("voice_id")]
         public string VoiceId { get; private set; }
 
         [JsonInclude]
+        [JsonPropertyName("model_id")]
+        public string ModelId { get; private set; }
+
+        [JsonInclude]
         [JsonPropertyName("voice_name")]
         public string VoiceName { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("voice_category")]
+        public string VoiceCategory { get; private set; }
 
         [JsonInclude]
         [JsonPropertyName("text")]
@@ -45,6 +59,30 @@ namespace ElevenLabs.History
         [JsonInclude]
         [JsonPropertyName("state")]
         public string State { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("settings")]
+        public IReadOnlyDictionary<string, JsonElement> Settings { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("share_link_id")]
+        public string ShareLinkId { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("source")]
+        public string Source { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("alignments")]
+        public HistoryAlignments Alignments { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("dialogue")]
+        public IReadOnlyList<DialogueInput> Dialogue { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("output_format")]
+        public string OutputFormat { get; private set; }
 
         public static implicit operator string(HistoryItem historyItem) => historyItem?.Id;
     }

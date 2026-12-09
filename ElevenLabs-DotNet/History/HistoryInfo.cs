@@ -13,10 +13,14 @@ namespace ElevenLabs.History
 
         [JsonInclude]
         [JsonPropertyName("last_history_item_id")]
-        public string LastHistoryItemId { get; }
+        public string LastHistoryItemId { get; private set; }
 
         [JsonInclude]
         [JsonPropertyName("has_more")]
-        public bool HasMore { get; }
+        public bool HasMore { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("scanned_until")]
+        public int? ScannedUntil { get; private set; }
     }
 }

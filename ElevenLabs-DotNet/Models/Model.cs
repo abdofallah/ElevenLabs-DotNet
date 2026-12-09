@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
 using System.Collections.Generic;
@@ -8,6 +8,9 @@ namespace ElevenLabs.Models
 {
     public sealed class Model
     {
+        [JsonConstructor]
+        internal Model() { }
+
         public Model(string id)
         {
             Id = id;
@@ -38,12 +41,48 @@ namespace ElevenLabs.Models
         public bool CanDoVoiceConversion { get; private set; }
 
         [JsonInclude]
+        [JsonPropertyName("can_use_style")]
+        public bool CanUseStyle { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("can_use_speaker_boost")]
+        public bool CanUseSpeakerBoost { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("serves_pro_voices")]
+        public bool ServesProVoices { get; private set; }
+
+        [JsonInclude]
         [JsonPropertyName("token_cost_factor")]
         public double TokenCostFactor { get; private set; }
 
         [JsonInclude]
+        [JsonPropertyName("requires_alpha_access")]
+        public bool RequiresAlphaAccess { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("max_characters_request_free_user")]
+        public int MaxCharactersRequestFreeUser { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("max_characters_request_subscribed_user")]
+        public int MaxCharactersRequestSubscribedUser { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("maximum_text_length_per_request")]
+        public int MaximumTextLengthPerRequest { get; private set; }
+
+        [JsonInclude]
         [JsonPropertyName("languages")]
         public IReadOnlyList<Language> Languages { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("model_rates")]
+        public ModelRates ModelRates { get; private set; }
+
+        [JsonInclude]
+        [JsonPropertyName("concurrency_group")]
+        public string ConcurrencyGroup { get; private set; }
 
         public static implicit operator string(Model model) => model?.ToString();
 

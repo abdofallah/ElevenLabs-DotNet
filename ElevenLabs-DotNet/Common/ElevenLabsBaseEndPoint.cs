@@ -1,5 +1,6 @@
 // Licensed under the MIT License. See LICENSE in the project root for license information.
 
+using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -102,6 +103,14 @@ namespace ElevenLabs
         protected string GetUrl(string endpoint = "", Dictionary<string, string> queryParameters = null)
             => GetEndpoint(client.Settings.BaseRequestUrlFormat, endpoint, queryParameters);
 
+        /// <summary>
+        /// Gets the full formatted url for the API endpoint with URL-encoded query parameters, supporting repeated keys.
+        /// </summary>
+        /// <param name="endpoint">The endpoint url.</param>
+        /// <param name="queryParameters">Parameters to add to the endpoint.</param>
+        protected string GetUrl(string endpoint, IEnumerable<KeyValuePair<string, string>> queryParameters)
+            => GetEndpoint(client.Settings.BaseRequestUrlFormat, endpoint, queryParameters);
+
         protected string GetWebsocketUri(string endpoint = "", Dictionary<string, string> queryParameters = null)
             => GetEndpoint(client.Settings.BaseWebSocketUrlFormat, endpoint, queryParameters);
 
@@ -118,6 +127,29 @@ namespace ElevenLabs
             if (queryParameters is { Count: not 0 })
             {
                 result += $"?{string.Join('&', queryParameters.Select(parameter => $"{parameter.Key}={parameter.Value}"))}";
+            }
+
+            return result;
+        }
+
+        private string GetEndpoint(string baseUrlFormat, string endpoint, IEnumerable<KeyValuePair<string, string>> queryParameters)
+        {
+            var result = string.Format(baseUrlFormat, ApiVersion, $"{Root}{endpoint}");
+            var allParameters = new List<KeyValuePair<string, string>>();
+
+            if (queryParameters != null)
+            {
+                allParameters.AddRange(queryParameters);
+            }
+
+            foreach (var defaultQueryParameter in client.Settings.DefaultQueryParameters)
+            {
+                allParameters.Add(defaultQueryParameter);
+            }
+
+            if (allParameters.Count > 0)
+            {
+                result += $"?{string.Join('&', allParameters.Select(parameter => $"{Uri.EscapeDataString(parameter.Key)}={Uri.EscapeDataString(parameter.Value ?? string.Empty)}"))}";
             }
 
             return result;

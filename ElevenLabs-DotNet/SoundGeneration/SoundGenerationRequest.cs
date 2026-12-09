@@ -1,4 +1,4 @@
-﻿// Licensed under the MIT License. See LICENSE in the project root for license information.
+// Licensed under the MIT License. See LICENSE in the project root for license information.
 
 using System;
 using System.Text.Json.Serialization;
@@ -15,7 +15,7 @@ namespace ElevenLabs.SoundGeneration
         /// </param>
         /// <param name="duration">
         /// The duration of the sound which will be generated in seconds.
-        /// Must be at least 0.5 and at most 22.
+        /// Must be at least 0.5 and at most 30.
         /// If set to None we will guess the optimal duration using the prompt.
         /// Defaults to None.
         /// </param>
@@ -24,13 +24,25 @@ namespace ElevenLabs.SoundGeneration
         /// Must be a value between 0 and 1.
         /// Defaults to 0.3.
         /// </param>
-        public SoundGenerationRequest(string text, float? duration = null, float? promptInfluence = null)
+        /// <param name="loop">
+        /// Optional, whether to create a sound effect that loops smoothly.
+        /// Defaults to false on the API when omitted.
+        /// </param>
+        /// <param name="modelId">
+        /// Optional, the model ID to use for sound generation (e.g. eleven_text_to_sound_v2).
+        /// </param>
+        public SoundGenerationRequest(
+            string text,
+            float? duration = null,
+            float? promptInfluence = null,
+            bool? loop = null,
+            string modelId = null)
         {
             Text = text;
 
-            if (duration is > 22f or < 0.5f)
+            if (duration is > 30f or < 0.5f)
             {
-                throw new ArgumentOutOfRangeException(nameof(duration), "Duration must be a value between 0.5 and 22.");
+                throw new ArgumentOutOfRangeException(nameof(duration), "Duration must be a value between 0.5 and 30.");
             }
 
             Duration = duration;
@@ -41,6 +53,8 @@ namespace ElevenLabs.SoundGeneration
             }
 
             PromptInfluence = promptInfluence;
+            Loop = loop;
+            ModelId = modelId;
         }
 
         /// <summary>
@@ -51,7 +65,7 @@ namespace ElevenLabs.SoundGeneration
 
         /// <summary>
         /// The duration of the sound which will be generated in seconds.
-        /// Must be at least 0.5 and at most 22.
+        /// Must be at least 0.5 and at most 30.
         /// If set to None we will guess the optimal duration using the prompt.
         /// Defaults to None.
         /// </summary>
@@ -65,5 +79,17 @@ namespace ElevenLabs.SoundGeneration
         /// </summary>
         [JsonPropertyName("prompt_influence")]
         public float? PromptInfluence { get; }
+
+        /// <summary>
+        /// Whether to create a sound effect that loops smoothly.
+        /// </summary>
+        [JsonPropertyName("loop")]
+        public bool? Loop { get; }
+
+        /// <summary>
+        /// The model ID to use for sound generation.
+        /// </summary>
+        [JsonPropertyName("model_id")]
+        public string ModelId { get; }
     }
 }
